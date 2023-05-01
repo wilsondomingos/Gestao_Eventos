@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class updateRequestBrinquedo extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     *
+     * @return bool
+     */
+    public function rules()
+    {
+        return [
+            'nome_bringuedo'=>'required'
+        ];
+    }
+    public function messages(){
+        return [
+            'required'=>'O campo :attribute é obrigatorio',  
+            
+        ];
+    }
+}
