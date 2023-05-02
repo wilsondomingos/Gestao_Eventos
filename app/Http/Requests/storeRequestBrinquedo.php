@@ -14,7 +14,9 @@ class storeRequestBrinquedo extends FormRequest
     public function rules()
     {
         return [
-            'nome_bringuedo'=>'required'
+            'nome_bringuedo'=>'required',
+            'quantidade'=>'required'
+            
         ];
     }
     public function messages(){

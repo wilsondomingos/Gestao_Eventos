@@ -55,6 +55,22 @@
                                                 @enderror
                                             </div>
                                         </div>
+
+                                        <div class="col-lg-12">
+                                            <div class="form-group">
+                                                <label class="text-secondary">Quantidade do Brinquedo</label>
+                                                <input id="name" type="number"
+                                                    class="form-control @error('quantidade') is-invalid @enderror" name="quantidade"
+                                                    value="{{ old('quantidade') }}" required autocomplete="quantidade" autofocus
+                                                    placeholder="Informe a Quantidade do brinquedo">
+
+                                                @error('quantidade')
+                                                <span class="invalid-feedback" role="alert">
+                                                    <strong>{{ $message }}</strong>
+                                                </span>
+                                                @enderror
+                                            </div>
+                                        </div>
                                         
                                         
 
@@ -91,6 +107,8 @@
                 <tr>
                     <th scope="col">Nª</th>
                     <th scope="col">Nome do Brinquedo</th>
+                    <th scope="col">Quantidade</th>
+                    
                     <th scope="col">Editar</th>
 
                 </tr>
@@ -104,7 +122,8 @@
                     <td>{{$it->id}}</td>
                   
                     <td>{{$it->nome_item}}</td>
-
+                    <td>{{$it->quantidade}}</td>
+                    
                     <td><a href="" data-toggle="modal" data-target="#edit{{$it->id}}"><i
                                 class="fa-solid fa-pen-to-square fa-2xl"></i></a></td>
 
@@ -148,7 +167,21 @@
                                             </div>
                                         </div>
                                         
-                                    
+                                        <div class="col-lg-12">
+                                            <div class="form-group">
+                                                <label class="text-secondary">Quantidade do Brinquedo</label>
+                                                <input id="name" type="number"
+                                                    class="form-control @error('quantidade') is-invalid @enderror" name="quantidade"
+                                                    value="{{$it->quantidade}}" required autocomplete="quantidade" autofocus
+                                                    placeholder="Informe a Quantidade do brinquedo">
+
+                                                @error('quantidade')
+                                                <span class="invalid-feedback" role="alert">
+                                                    <strong>{{ $message }}</strong>
+                                                </span>
+                                                @enderror
+                                            </div>
+                                        </div>
                              
 
                                 <button type="submit" class="btn btn-primary btn-block mt-2">

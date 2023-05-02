@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\User;
-use App\Acesso;
+use App\acesso;
 use Auth;
 class UserController extends Controller
 {
@@ -13,7 +13,7 @@ class UserController extends Controller
 
         if(auth::user()->acesso_id ==1){
             $user = \App\User::all();
-            $acesso = \App\Acesso::all();
+            $acesso = \App\acesso::all();
             return view('admin.utilizador', compact('user','acesso'));
         }
         return redirect()->route('/');

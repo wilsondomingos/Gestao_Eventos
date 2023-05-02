@@ -78,7 +78,7 @@
                                             <br>
                                             <input class="form-check-input  @error('Brinquedos')is-invalid @enderror"
                                                 name="Brinquedos[]" type="checkbox" value="{{$it->id}}">
-                                                {{$it->nome_item}}  
+                                                {{$it->quantidade}}  {{$it->nome_item}}  
                                                 @endforeach
                                             @error('Brinquedos')
                                             <div class="invalid-feedback">
@@ -159,7 +159,7 @@
                         @foreach($item as $it)
                             @foreach($Pacote_item as $pacote_item)
                                 @if($Pacote->id == $pacote_item->pacote_id && $it->id ==$pacote_item->item_id)
-                                <p>{{$it->nome_item}}</p>
+                                <p>{{$it->quantidade}}  {{$it->nome_item}}</p>
                                 @endif
                             @endforeach
                         @endforeach
@@ -236,7 +236,7 @@
                                             <br>
                                             <input class="form-check-input  @error('Brinquedos')is-invalid @enderror"
                                                 name="Brinquedos[]" type="checkbox" value="{{$it->id}}"   @if($Pacote->item->contains($it)) checked @endif id="defaultCheck1" >
-                                                {{$it->nome_item}}  
+                                                {{$it->quantidade}}   {{$it->nome_item}}  
                                                 @endforeach
                                             @error('Brinquedos')
                                             <div class="invalid-feedback">

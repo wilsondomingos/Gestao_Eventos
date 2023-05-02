@@ -28,7 +28,8 @@ class ItemController extends Controller
     {
         $data = $request->all();
         $item=[
-            'nome_item' => $data['nome_bringuedo'] 
+            'nome_item' => $data['nome_bringuedo'] ,
+            'quantidade'=> $data['quantidade'] 
         ];
         $items=item::create($item);
         flash('Brinquedo Registado com sucesso')->success();
@@ -67,6 +68,7 @@ class ItemController extends Controller
     {
         $item = \App\item::find($id);
         $item->nome_item =$request->nome_bringuedo;
+        $item->quantidade =$request->quantidade;
         $item->update();
         flash('Brinquedo Actualizado com sucesso')->success();
         return redirect()->back();

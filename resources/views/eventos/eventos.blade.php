@@ -420,7 +420,7 @@
                                     <label class="text-secondary">Primeira Parcela</label>
                                     <input id="primeira_parcela" type="number"
                                         class="form-control @error('primeira_parcela') is-invalid @enderror" name="primeira_parcela"
-                                        value=" {{$ev->primeira_parcela}}"  required autocomplete="primeira_parcela"
+                                        value="{{$ev->primeira_parcela}}"  required autocomplete="primeira_parcela"
                                         readonly>
 
                                     @error('primeira_parcela')

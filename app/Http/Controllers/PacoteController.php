@@ -90,7 +90,7 @@ class PacoteController extends Controller
     
         $Pacote->update($data);
        
-       // $pacote->item()->sync($data['Brinquedos']);
+         $Pacote->item()->sync($data['Brinquedos']);
         flash('Pacote de Brinquedo Actualizado com sucesso')->success();
         //return redirect()->back();
         return redirect()->route('pacote');
