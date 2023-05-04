@@ -12,6 +12,7 @@ use App\pacote_item;
 use Auth;
 use \DB;
 use App\User;
+use PDF;
 use Illuminate\Http\Request;
 
 class EventoController extends Controller
@@ -153,9 +154,60 @@ class EventoController extends Controller
      * @param  \App\evento  $evento
      * @return \Illuminate\Http\Response
      */
-    public function edit(evento $evento)
+    public function comprovativo($id)
     {
-        //
+        $eventos = DB::table('eventos')
+        ->join('clientes', 'clientes.id', '=', 'eventos.cliente_id')
+        ->join('tipos', 'tipos.id', '=', 'eventos.tipo_id')
+        ->join('users', 'users.id', '=', 'eventos.user_id')
+        ->join('pacotes', 'pacotes.id', '=', 'eventos.pacote_id')
+        ->join('enderecos', 'enderecos.id', '=', 'eventos.endereco_id')
+        
+        ->select('eventos.id as id_evento',
+                 'eventos.data_aluguer',
+                 'eventos.hora_aluguer',
+                 'eventos.data_entrega',
+                 'eventos.descricao',
+                 'eventos.estado',
+                 'eventos.primeira_parcela',
+                 'eventos.segunda_parcela',
+
+
+                 'tipos.id as id_tipo',
+                 'tipos.tipo_evento',
+
+                 'users.id as id_user',
+                 'users.name',
+
+                 'pacotes.id as id_pacote',
+                 'pacotes.nome_pacote',
+                 'enderecos.id as id_endereco',
+                 'enderecos.casa_evento',
+                 'enderecos.bairro_evento',
+                 'enderecos.cidade_evento',
+
+
+
+                 'clientes.id',
+                 'clientes.nome_cliente',
+                 'clientes.email_cliente',
+                 'clientes.telefone_cliente',
+                 'clientes.bi_cliente',
+                )
+         ->where('eventos.id','=',$id)
+        ->get();
+        $tipo = \App\tipo::all();
+        $cliente = \App\cliente::all();
+        $pacote = \App\pacote::all();
+        $evento = \App\evento::all();
+        $user =  \App\User::all();
+        $endereco = \App\endereco::all();
+       // dd($eventos);
+
+
+        $pdf=PDF::loadView('comprovativo');
+        $pdf->setPaper('a4','portrait');
+        return $pdf->stream('comprovativo.pdf');
     }
 
     /**

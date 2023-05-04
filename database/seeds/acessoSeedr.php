@@ -2,7 +2,7 @@
 
 use Illuminate\Database\Seeder;
 
-class AcessoSeeder extends Seeder
+class acessoSeedr extends Seeder
 {
     /**
      * Run the database seeds.

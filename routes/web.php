@@ -47,3 +47,4 @@ Route::post('/editar_cliente/{id}', 'ClienteController@edit')->name('editar_clie
 Route::get('/Eventos', 'EventoController@index')->name('Eventos')->middleware('auth');
 Route::post('/register_eventos', 'EventoController@create')->name('register_eventos')->middleware('auth');
 Route::post('/finalizar_eventos/{id}', 'EventoController@finalizar_eventos')->name('finalizar_eventos')->middleware('auth');
+Route::get('/comprovativo/{id}', 'EventoController@comprovativo')->name('comprovativo')->middleware('auth');

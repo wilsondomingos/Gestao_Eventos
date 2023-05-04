@@ -350,7 +350,7 @@
                 <td><a href="" data-toggle="modal" data-target="#ver{{$ev->id}}">
                         <i class="fa-solid fa-eye fa-2xl"></i></a></td>
 
-                        <td><a href="" data-toggle="modal" data-target="#pdf">
+                        <td><a href="{{asset('/comprovativo')}}/{{$ev->id}}" target="_blank">
                         <i class="fa-sharp fa-solid fa-file-pdf fa-2xl"></i></a></td>
               
 
