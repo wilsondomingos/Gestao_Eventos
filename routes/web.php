@@ -53,3 +53,8 @@ Route::get('/contrato/{id}', 'EventoController@contrato')->name('contrato')->mid
 /**___________________________________________________  Rota de Relatorio ____________________________________ */
 Route::get('/Relatorio', 'RelatorioController@Relatorio')->name('Relatorio')->middleware('auth');
 
+/**___________________________________________________  Rota de Relatorio ____________________________________ */
+Route::get('/perfil', 'UserController@perfil')->name('perfil')->middleware('auth');
+Route::post('/editar_perfil', 'UserController@editar_perfil')->name('editar_perfil')->middleware('auth');
+
+

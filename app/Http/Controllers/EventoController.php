@@ -27,7 +27,7 @@ class EventoController extends Controller
         $tipo = \App\tipo::all();
         $cliente = \App\cliente::all();
         $pacote = \App\pacote::all();
-        $evento = \App\evento::all();
+        $evento = \App\evento::where('id', '>', 0)->orderBy('created_at','DESC')->paginate(10);
         $user =  \App\User::all();
         $endereco = \App\endereco::all();
 
@@ -73,7 +73,8 @@ class EventoController extends Controller
                  'clientes.telefone_cliente',
                  'clientes.bi_cliente',
                 )
-        ->get();
+       
+               ->get();
 
        // dd($eventos);
        

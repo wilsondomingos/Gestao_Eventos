@@ -95,7 +95,15 @@
             </div>
         </div>
     </div>
-    <div class="card-body">
+
+
+    <div class="col-xl-12 col-md-12 mb-4">
+    <div class="card  shadow h-100 py-2">
+        <div class="card-body">
+            <div class="row no-gutters align-items-center">
+                <div class="col mr-2">
+
+                <div class="card-body">
         <div class="collapse" id="table-1">
             <div class="card"><kbd class="bg-dark">
                     <pre id="tables" class="text-white"></pre>
@@ -203,6 +211,14 @@
             @endif
         </table>
     </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
 </div>
 
 
