@@ -383,18 +383,19 @@
                                     <th scope="col">Pdf</th>
                                     <th scope="col">Contrato</th>
                                     <th scope="col">Finalizar</th>
+
+                                    
                     
                                 </tr>
                             </thead>
-                            @if(isset($evento))
-                            @foreach($evento as $ev)
+                            @if(isset($eventos))
+                            @foreach($eventos as $ev)
                             <tbody>
                                 <tr>
-                                    @foreach($tipo as $tp)
-                                    @if($ev->tipo_id == $tp->id)
-                                    <td>{{$tp->tipo_evento}}</td>
-                                    @endif
-                                    @endforeach
+                                    
+                                 
+                                    <td>{{$ev->tipo_evento}}</td>
+                                  
                                     <td>
                                         <?php echo date("d-m-Y",strtotime($ev->data_aluguer)); ?>
                                     </td>
@@ -413,28 +414,39 @@
                                     <td>Segunda Pacela</td>
                                     @endif
                                     <td>{{number_format($ev->primeira_parcela + $ev->segunda_parcela,2,",",".")}} KZ</td>
-                                    <td><a href="" data-toggle="modal" data-target="#ver{{$ev->id}}">
+                                    <td><a href="" data-toggle="modal" data-target="#ver{{$ev->id_evento}}">
                                             <i class="fa-solid fa-eye fa-2xl"></i></a></td>
                     
-                                    <td><a href="{{asset('/comprovativo')}}/{{$ev->id}}" target="_blank">
+                                    <td><a href="{{asset('/comprovativo')}}/{{$ev->id_evento}}" target="_blank">
                                             <i class="fa-sharp fa-solid fa-file-pdf fa-2xl"></i></a></td>
                     
                     
-                                    <td><a href="{{asset('/contrato')}}/{{$ev->id}}" target="_blank">
-                                            <i class="fa-sharp fa-solid fa-file-word fa-2xl"></i></a></td>
-                    
-                                    @if($ev->estado==1)
-                                    <td><a href="" data-toggle="modal" data-target="#edit{{$ev->id}}"><i
-                                                class="fa-solid fa-pen-to-square fa-2xl"></i></a></td>
+                                    <td><a href="{{asset('/contrato')}}/{{$ev->id_evento}}" target="_blank">
+                                            <i class="fa-sharp fa-solid fa-file-word fa-2xl"></i></a>
+                                          
+                                        </td>
+
+                                          
+                                           
+                                    @if(number_format($ev->primeira_parcela + $ev->segunda_parcela,2,",",".") < number_format($ev->preco_pacote,2,",","."))
+                                    
+                                    <td><a href="" data-toggle="modal" data-target="#edit{{$ev->id_evento}}"><i
+                                                class="fa-solid fa-pen-to-square fa-2xl"></i></a>
+                                             {{number_format($ev->primeira_parcela + $ev->segunda_parcela,2,",",".")}}
+                                             {{number_format($ev->preco_pacote,2,",",".")}}
+                                            </td>
                                     @else
                                     <td><i class="fa-sharp fa-solid fa-check fa-2xl" style="color: #6dec18;"></i></td>
                                     @endif
+                                   
+                                   
+                                  
                                 </tr>
                     
                             </tbody>
                     
                     
-                            <div class="modal fade" id="ver{{$ev->id}}" tabindex="-1" aria-labelledby="exampleModalLabel"
+                            <div class="modal fade" id="ver{{$ev->id_evento}}" tabindex="-1" aria-labelledby="exampleModalLabel"
                                 aria-hidden="true">
                                 <div class="modal-dialog">
                                     <div class="modal-content" style="width: 70vw; position: relative; right: 10vw;">
@@ -445,34 +457,31 @@
                                             </button>
                                         </div>
                                         <div class="modal-body">
-                                            @if(isset($eventos))
-                                            @foreach($eventos as $even)
-                                            @if($ev->id == $even->id_evento)
+                                        
+                                           
                     
-                                            <p>Tema do Evento: {{$even->tema_evento}}</p>
-                                            <p>Contemplado: {{$even->nome_contemplado}}</p>
-                                            <p>Quantidade de Criança: {{$even->quantidade_de_crianca}}</p>
+                                            <p>Tema do Evento: {{$ev->tema_evento}}</p>
+                                            <p>Contemplado: {{$ev->nome_contemplado}}</p>
+                                            <p>Quantidade de Criança: {{$ev->quantidade_de_crianca}}</p>
                     
                     
                                             <hr>
-                                            <p>Pacote: {{$even->nome_pacote}}</p>
+                                            <p>Pacote: {{$ev->nome_pacote}}</p>
+                                            <p>Pacote: {{number_format($ev->preco_pacote,2,",",".")}}</p>
+                                            <p>Cliente: {{$ev->nome_cliente}}</p>
                     
-                                            <p>Cliente: {{$even->nome_cliente}}</p>
-                    
-                                            <p>Casa: {{$even->casa_evento}}</p>
-                                            <p>Bairro: {{$even->bairro_evento}}</p>
-                                            <p>Cidade: {{$even->cidade_evento}}</p>
+                                            <p>Casa: {{$ev->casa_evento}}</p>
+                                            <p>Bairro: {{$ev->bairro_evento}}</p>
+                                            <p>Cidade: {{$ev->cidade_evento}}</p>
                     
                                             <hr>
                                             Descrição:
                     
-                                            <p style="text-align: justify;">{{$even->descricao}}</p>
+                                            <p style="text-align: justify;">{{$ev->descricao}}</p>
                     
                                             <hr>
-                                            <p>Utilizador: {{$even->name}}</p>
-                                            @endif
-                                            @endforeach
-                                            @endif
+                                            <p>Utilizador: {{$ev->name}}</p>
+                                          
                     
                                         </div>
                     
@@ -483,7 +492,7 @@
                     
                     
                     
-                            <div class="modal fade" id="edit{{$ev->id}}" tabindex="-1" aria-labelledby="exampleModalLabel"
+                            <div class="modal fade" id="edit{{$ev->id_evento}}" tabindex="-1" aria-labelledby="exampleModalLabel"
                                 aria-hidden="true">
                                 <div class="modal-dialog">
                                     <div class="modal-content" style="width: 70vw; position: relative; right: 10vw;">
@@ -549,7 +558,7 @@
                     
                         </table>
                         <div class="container">
-                            {{$evento->links()}}
+                            {{$eventos->links()}}
                         </div>
                     
                     </div>

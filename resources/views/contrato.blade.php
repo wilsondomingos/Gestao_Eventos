@@ -19,9 +19,9 @@
         
          font-weight: bold; margin-top: 30vh;">IDENTIFICAÇÃO DAS PARTES CONTRATANTES</strong>
 <p></p>
-     <p style="text-align: justify;"><strong>CONTRATANTE:</strong> {{$eventos->nome_cliente}}, {{$eventos->nacionalidade_cliente}}, {{$eventos->estado_civil_cliente}},
+     <p style="text-align: justify;"><strong>CONTRATANTE:</strong> {{$eventos->nome_cliente}}, {{$eventos->nacionalidade_cliente}}(a), {{$eventos->estado_civil_cliente}}(a),
      {{$eventos->Profissao_cliente}}, bilhete de Identidade nº {{$eventos->bi_cliente}}, residente e domiciliado na Rua {{$eventos->rua_cliente}},
-      nº {{$eventos->casa_cliente}}, bairro {{$eventos->bairro_cliente}},  Cidade {{$eventos->cidade_cliente}}, na província de {{$eventos->provincia}};</p>
+     Casa nº {{$eventos->casa_cliente}}, bairro {{$eventos->bairro_cliente}},  Cidade {{$eventos->cidade_cliente}}, na província de {{$eventos->provincia}};</p>
     </div>
 
 
@@ -59,7 +59,7 @@
         <p style="text-align: center;  font-weight: bolder;">Cláusula 2ª.</p>
         <p style="text-align: center;  font-weight: bolder;"> (DATA DA FESTA)</p>
 
-        <p >        A festa será realizada no dia <?php echo date("d-m-Y",strtotime($eventos->data_aluguer)); ?>  às {{$eventos->hora_aluguer}} horas, no endereço {{$eventos->casa_evento}}, {{$eventos->bairro_evento}}, {{$eventos->cidade_evento}}. </p>
+        <p >        A festa será realizada no dia <?php echo date("d/m/Y",strtotime($eventos->data_aluguer)); ?>  às {{$eventos->hora_aluguer}} horas, no endereço Casa nº {{$eventos->casa_evento}}, Bairro {{$eventos->bairro_evento}}, Cidade {{$eventos->cidade_evento}}. </p>
        </div>
 
        <div class="mt-5">
@@ -88,7 +88,7 @@
         <p style="text-align: center;  font-weight: bolder;"> (NOME DO ANIVERSÁRIANTE)</p>
 
         
-        <p >     O aniversariante chama-se {{$eventos->nome_contemplado}}, o tema da festa é {{$eventos->tema_evento}}, os pais do aniversariante possuem restrição a músicas do gênero (xxx). </p>
+        <p >     O aniversariante chama-se {{$eventos->nome_contemplado}}, o tema da festa é {{$eventos->tema_evento}}. </p>
        </div>
 
 
@@ -181,10 +181,7 @@
         
         <p > 1. Se a desistência for por parte do <strong>CONTRATANTE</strong> haverá a perda do sinal dado.</p>
 
-        <p>2. Se a desistência for por parte da <strong>CONTRATADA </strong>, esta deverá 
-            ressarcir em dobro o valor do sinal dado pelo <strong>CONTRATANTE</strong>, salvo 
-            se ocorrer o previsto na Cláusula 10ª,
-             não cabendo, nesse caso, nem a devolução do sinal.</p>
+  
        </div>
 
 

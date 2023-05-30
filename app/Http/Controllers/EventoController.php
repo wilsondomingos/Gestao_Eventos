@@ -27,7 +27,7 @@ class EventoController extends Controller
         $tipo = \App\tipo::all();
         $cliente = \App\cliente::all();
         $pacote = \App\pacote::all();
-        $evento = \App\evento::where('id', '>', 0)->orderBy('created_at','DESC')->paginate(10);
+        //$evento = \App\evento::where('id', '>', 0)->orderBy('created_at','DESC')->paginate(10);
         $user =  \App\User::all();
         $endereco = \App\endereco::all();
 
@@ -42,6 +42,8 @@ class EventoController extends Controller
                  'eventos.data_aluguer',
                  'eventos.hora_aluguer',
                  'eventos.data_entrega',
+                 'eventos.hora_entrega',
+                 
                  'eventos.descricao',
                  'eventos.estado',
                  'eventos.primeira_parcela',
@@ -60,6 +62,7 @@ class EventoController extends Controller
 
                  'pacotes.id as id_pacote',
                  'pacotes.nome_pacote',
+                 'pacotes.preco_pacote',
                  'enderecos.id as id_endereco',
                  'enderecos.casa_evento',
                  'enderecos.bairro_evento',
@@ -74,11 +77,12 @@ class EventoController extends Controller
                  'clientes.bi_cliente',
                 )
        
-               ->get();
+                ->orderBy('eventos.created_at','DESC')
+                ->paginate(10);
 
        // dd($eventos);
        
-        return view('eventos.eventos',compact('tipo','cliente','pacote','evento','user','eventos'));
+        return view('eventos.eventos',compact('tipo','cliente','pacote','user','eventos'));
     }
 
     /**
@@ -108,7 +112,7 @@ class EventoController extends Controller
             'descricao' => $data['descricao'] ,
             'estado' => 1 ,
             'primeira_parcela' => $data['primeira_parcela'] ,
-            'segunda_parcela' => $data['segunda_parcela'] ,
+            'segunda_parcela' => 0,
             'user_id' => auth::user()->id ,
             'pacote_id' => $data['Pacote'] ,
             'cliente_id' => $data['Cliente'] ,

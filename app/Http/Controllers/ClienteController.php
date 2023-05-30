@@ -19,6 +19,7 @@ class ClienteController extends Controller
     {
         $provincia = \App\provincia::all();
         $Cliente = DB::table('clientes')
+       
         ->join('endereco_clientes', 'endereco_clientes.id', '=', 'clientes.endereco_cliente_id')
         ->join('provincias', 'provincias.id', '=', 'endereco_clientes.provincia_id')
         ->select('clientes.id',
@@ -34,7 +35,11 @@ class ClienteController extends Controller
 
                  'provincias.id as provincia_id',
                  'provincias.provincia',
-                'endereco_clientes.*')
+                 'endereco_clientes.*'
+               
+                
+                )
+         ->orderBy('clientes.created_at','DESC')
         ->paginate(10);
        
         return view('eventos.clientes',compact('Cliente','provincia'));

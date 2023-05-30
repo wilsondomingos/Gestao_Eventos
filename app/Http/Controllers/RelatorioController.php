@@ -11,16 +11,34 @@ class RelatorioController extends Controller
     public function Relatorio(){
         if(auth::user()->acesso_id ==1){
 
-/*
+
             $mes = date('m');
+           /*
             $eventos = DB::table('eventos')
-            ->whereRaw("MONTH(primeira_parcela)=?", array($mes)) 
-            ->select('users.*', 'contacts.phone', 'orders.price')
+            
+            ->select('SUM(eventos.primeira_parcela)')
+            ->whereRaw("eventos.created_at", date('Y-m-d')) 
             ->get();
 
-            dd($vendas);
-            */
+          
+            
 
+     $eventos =  DB::select(DB::raw("        
+            Select SUM(E.primeira_parcela) 
+             from eventos E
+             GROUP BY E.id
+       "));
+*/
+
+
+       $eventos = DB::select()
+           
+              ->selectRaw('SUM(Disciplina.CargaHoraria) AS CargaHorariaTotal, Curso.NomeCurso, Curso.CursoId, Area.Imagem')
+              ->groupBy('Curso.CursoId')
+              ->get();
+
+
+       dd($eventos);
         return view('admin.Relatorio.Relatorio');
 
     }
