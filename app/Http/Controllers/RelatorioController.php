@@ -31,14 +31,7 @@ class RelatorioController extends Controller
 */
 
 
-       $eventos = DB::select()
-           
-              ->selectRaw('SUM(Disciplina.CargaHoraria) AS CargaHorariaTotal, Curso.NomeCurso, Curso.CursoId, Area.Imagem')
-              ->groupBy('Curso.CursoId')
-              ->get();
-
-
-       dd($eventos);
+       
         return view('admin.Relatorio.Relatorio');
 
     }

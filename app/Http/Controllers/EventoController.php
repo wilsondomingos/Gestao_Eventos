@@ -13,6 +13,7 @@ use Auth;
 use \DB;
 use App\User;
 use PDF;
+use Dompdf\Dompdf;
 use Illuminate\Http\Request;
 
 class EventoController extends Controller

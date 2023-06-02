@@ -432,8 +432,7 @@
                                     
                                     <td><a href="" data-toggle="modal" data-target="#edit{{$ev->id_evento}}"><i
                                                 class="fa-solid fa-pen-to-square fa-2xl"></i></a>
-                                             {{number_format($ev->primeira_parcela + $ev->segunda_parcela,2,",",".")}}
-                                             {{number_format($ev->preco_pacote,2,",",".")}}
+                                            
                                             </td>
                                     @else
                                     <td><i class="fa-sharp fa-solid fa-check fa-2xl" style="color: #6dec18;"></i></td>
