@@ -25,14 +25,15 @@ class storeRequestPacote extends FormRequest
     {
         return [
             'nome_pacote_bringuedo'=>'required',
-            'preco_pacote_bringuedo'=>'required',
+            'preco_pacote_bringuedo'=>'required|numeric',
             'Brinquedos'=>'required',
             
         ];
     }
     public function messages(){
         return [
-            'required'=>'O campo :attribute é obrigatorio',  
+            'required'=>'O campo :attribute é obrigatorio', 
+            'number'=>'O valor do campo :attribute deve ser numerico',   
             
         ];
     }

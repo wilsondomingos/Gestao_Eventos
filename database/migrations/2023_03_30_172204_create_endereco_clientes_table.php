@@ -15,9 +15,9 @@ class CreateEnderecoClientesTable extends Migration
     {
         Schema::create('endereco_clientes', function (Blueprint $table) {
             $table->id();
-            $table->string('casa_cliente');
-            $table->string('rua_cliente');
-            $table->string('bairro_cliente');
+            $table->string('casa_cliente')->nullable();
+            $table->string('rua_cliente')->nullable();
+            $table->string('bairro_cliente')->nullable();
             $table->string('cidade_cliente')->nullable();
             $table->unsignedBigInteger('provincia_id')->nullable(); 
             $table->foreign('provincia_id')->references('id')->on('provincias')->onDelete('cascade')->onUpdate('cascade');

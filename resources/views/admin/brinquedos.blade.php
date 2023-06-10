@@ -42,7 +42,7 @@
 
                                         <div class="col-lg-12">
                                             <div class="form-group">
-                                                <label class="text-secondary">Nome do Brinquedo</label>
+                                                <label class="text-danger">* Nome do Brinquedo</label>
                                                 <input id="name" type="text"
                                                     class="form-control @error('nome_bringuedo') is-invalid @enderror" name="nome_bringuedo"
                                                     value="{{ old('nome_bringuedo') }}" required autocomplete="nome_bringuedo" autofocus
@@ -61,7 +61,7 @@
                                                 <label class="text-secondary">Quantidade do Brinquedo</label>
                                                 <input id="name" type="number"
                                                     class="form-control @error('quantidade') is-invalid @enderror" name="quantidade"
-                                                    value="{{ old('quantidade') }}" required autocomplete="quantidade" autofocus
+                                                    value="{{ old('quantidade') }}"  autocomplete="quantidade" autofocus
                                                     placeholder="Informe a Quantidade do brinquedo">
 
                                                 @error('quantidade')

@@ -15,7 +15,7 @@ class storeRequestBrinquedo extends FormRequest
     {
         return [
             'nome_bringuedo'=>'required',
-            'quantidade'=>'required'
+            
             
         ];
     }

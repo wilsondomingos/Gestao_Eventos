@@ -15,7 +15,7 @@ class updateRequestBrinquedo extends FormRequest
     {
         return [
             'nome_bringuedo'=>'required',
-            'quantidade'=>'required'
+            
         ];
     }
     public function messages(){

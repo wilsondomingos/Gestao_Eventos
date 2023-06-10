@@ -16,13 +16,13 @@ class CreateClientesTable extends Migration
         Schema::create('clientes', function (Blueprint $table) {
             $table->id();
             $table->string('nome_cliente');
-            $table->string('email_cliente')->unique();
-            $table->string('telefone_cliente');
-            $table->string('nacionalidade_cliente');
-            $table->string('estado_civil_cliente');
-            $table->string('Profissao_cliente');
-            $table->string('bi_cliente',100)->unique();
-            $table->unsignedBigInteger('endereco_cliente_id')->nullable(); 
+            $table->string('email_cliente')->unique()->nullable();
+            $table->string('telefone_cliente')->nullable();
+            $table->string('nacionalidade_cliente')->nullable();
+            $table->string('estado_civil_cliente')->nullable();
+            $table->string('Profissao_cliente')->nullable();
+            $table->string('bi_cliente',100)->nullable();
+            $table->unsignedBigInteger('endereco_cliente_id'); 
             $table->foreign('endereco_cliente_id')->references('id')->on('endereco_clientes')->onDelete('cascade')->onUpdate('cascade');
             $table->timestamps();
         });

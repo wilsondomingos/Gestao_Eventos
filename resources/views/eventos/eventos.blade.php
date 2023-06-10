@@ -42,7 +42,7 @@
                                 <div class="row">
 
                                     <div class="col-lg-12">
-                                        <label class=" mb-0 text-white">Tipo de Evento</label>
+                                        <label class="mb-0 text-danger">* Tipo de Evento</label>
                                         <div class="form-group">
 
 
@@ -73,7 +73,7 @@
                                     <div class="col-lg-12">
                                         <div class="row">
                                             <div class="form-group col-6">
-                                                <label class="text-secondary">Data da Marcação</label>
+                                                <label class="text-danger">* Data da Marcação</label>
                                                 <input id="data_marcacao" type="date"
                                                     class="form-control @error('data_marcacao') is-invalid @enderror"
                                                     name="data_marcacao" value="{{ old('data_marcacao') }}" required
@@ -86,7 +86,7 @@
                                                 @enderror
                                             </div>
                                             <div class="form-group col-6">
-                                                <label class="text-secondary">Data de Entrega</label>
+                                                <label class="text-danger">* Data de Entrega</label>
                                                 <input id="data_entrega" type="date"
                                                     class="form-control @error('data_entrega') is-invalid @enderror"
                                                     name="data_entrega" value="{{ old('data_entrega') }}" required
@@ -105,7 +105,7 @@
                                     <div class="col-lg-12">
                                         <div class="row">
                                             <div class="form-group col-6">
-                                                <label class="text-secondary">Hora da Marcação</label>
+                                                <label class="text-danger">* Hora da Marcação</label>
                                                 <input id="hora_marcacao" type="time"
                                                     class="form-control @error('hora_marcacao') is-invalid @enderror"
                                                     name="hora_marcacao" value="{{ old('hora_marcacao') }}" required
@@ -118,7 +118,7 @@
                                                 @enderror
                                             </div>
                                             <div class="form-group col-6">
-                                                <label class="text-secondary">Hora de Entrega</label>
+                                                <label class="text-danger">* Hora de Entrega</label>
                                                 <input id="hora_entrega" type="time"
                                                     class="form-control @error('hora_entrega') is-invalid @enderror"
                                                     name="hora_entrega" value="{{ old('hora_entrega') }}" required
@@ -137,7 +137,7 @@
                                     <div class="col-lg-12">
                                         <div class="row">
                                             <div class="form-group col-6">
-                                                <label class="text-secondary">Primeira Parcela</label>
+                                                <label class="text-danger">* Primeira Parcela</label>
                                                 <input id="primeira_parcela" type="number"
                                                     class="form-control @error('primeira_parcela') is-invalid @enderror"
                                                     name="primeira_parcela" value="{{ old('primeira_parcela') }}"
@@ -167,7 +167,7 @@
 
 
                                     <div class="col-lg-12">
-                                        <label class=" mb-0 text-white">Pacote</label>
+                                        <label class=" mb-0 text-danger">* Pacote</label>
                                         <div class="form-group">
 
 
@@ -196,7 +196,7 @@
                                     </div>
 
                                     <div class="col-lg-12">
-                                        <label class=" mb-0 text-white">Cliente</label>
+                                        <label class=" mb-0 text-danger">* Cliente</label>
                                         <div class="form-group">
 
 
@@ -230,7 +230,7 @@
                                             <label class="text-secondary">Nome do Contemplado</label>
                                             <input id="Contemplado" type="text"
                                                 class="form-control @error('Contemplado') is-invalid @enderror"
-                                                name="Contemplado" value="{{ old('Contemplado') }}" required
+                                                name="Contemplado" value="{{ old('Contemplado') }}" 
                                                 autocomplete="bi" autofocus placeholder="Informe o nome do Contemplado">
 
                                             @error('Contemplado')
@@ -245,7 +245,7 @@
                                             <label class="text-secondary">Quantidade de Crianças</label>
                                             <input id="qtdCrianca" type="number"
                                                 class="form-control @error('qtdCrianca') is-invalid @enderror"
-                                                name="qtdCrianca" value="{{ old('qtdCrianca') }}" required
+                                                name="qtdCrianca" value="{{ old('qtdCrianca') }}" 
                                                 autocomplete="bi" autofocus
                                                 placeholder="Informe a quantidade de criança">
 
@@ -261,7 +261,7 @@
                                             <label class="text-secondary">Tema do Evento</label>
                                             <input id="tema_evento" type="text"
                                                 class="form-control @error('tema_evento') is-invalid @enderror"
-                                                name="tema_evento" value="{{ old('tema_evento') }}" required
+                                                name="tema_evento" value="{{ old('tema_evento') }}" 
                                                 autocomplete="bi" autofocus placeholder="Informe o tema do evento">
 
                                             @error('tema_evento')
@@ -277,7 +277,7 @@
                                             <label class="text-secondary">Nº Casa</label>
                                             <input id="Casa" type="text"
                                                 class="form-control @error('Casa') is-invalid @enderror" name="Casa"
-                                                value="{{ old('Casa') }}" required autocomplete="Casa" autofocus
+                                                value="{{ old('Casa') }}"  autocomplete="Casa" autofocus
                                                 placeholder="Informe o Nº da Casa do Cliente">
 
                                             @error('Casa')
@@ -293,7 +293,7 @@
                                             <label class="text-secondary">Bairro</label>
                                             <input id="Bairro" type="text"
                                                 class="form-control @error('Bairro') is-invalid @enderror" name="Bairro"
-                                                value="{{ old('Bairro') }}" required autocomplete="bi" autofocus
+                                                value="{{ old('Bairro') }}"  autocomplete="bi" autofocus
                                                 placeholder="Informe o Bairro do Cliente">
 
                                             @error('Bairro')
@@ -308,7 +308,7 @@
                                             <label class="text-secondary">Cidade</label>
                                             <input id="Cidade" type="text"
                                                 class="form-control @error('Cidade') is-invalid @enderror" name="Cidade"
-                                                value="{{ old('Cidade') }}" required autocomplete="bi" autofocus
+                                                value="{{ old('Cidade') }}"  autocomplete="bi" autofocus
                                                 placeholder="Informe a Cidade do Cliente">
 
                                             @error('Cidade')

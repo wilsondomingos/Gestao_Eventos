@@ -15,9 +15,9 @@ class CreateEnderecosTable extends Migration
     {
         Schema::create('enderecos', function (Blueprint $table) {
             $table->id();
-            $table->string('casa_evento');
-            $table->string('cidade_evento');
-            $table->string('bairro_evento');
+            $table->string('casa_evento')->nullable();
+            $table->string('cidade_evento')->nullable();
+            $table->string('bairro_evento')->nullable();
             $table->timestamps();
         });
     }

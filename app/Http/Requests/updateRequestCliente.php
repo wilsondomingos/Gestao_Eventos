@@ -25,18 +25,16 @@ class updateRequestCliente extends FormRequest
     {
         return [
             'name'=>'required',
-            'email'=>'required',
-            'Telefone'=>'required',
-            'bi'=>'required|max:14',
-            'Casa'=>'required',
-            'Bairro'=>'required',
-            'rua'=>'required',
-
+            'email'=>'',
+            'Telefone'=>'',
+            'bi'=>'',
+            'Casa'=>'',
+            'Bairro'=>'',
+            'rua'=>'',
             'provincia_id'=>'required',
-
-            'nacionalidade'=>'required',
-            'estado_civil'=>'required',
-            'profissao'=>'required',
+            'nacionalidade'=>'',
+            'estado_civil'=>'',
+            'profissao'=>'',
         ];
     }
     public function messages(){

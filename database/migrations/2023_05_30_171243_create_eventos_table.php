@@ -20,12 +20,12 @@ class CreateEventosTable extends Migration
             $table->time('hora_aluguer');
             $table->date('data_entrega')->nullable();
             $table->time('hora_entrega')->nullable();
-            $table->string('descricao');
+            $table->string('descricao')->nullable();
             $table->integer('estado');
             $table->float('primeira_parcela');
-            $table->integer('quantidade_de_crianca');
-            $table->string('nome_contemplado');
-            $table->string('tema_evento');
+            $table->integer('quantidade_de_crianca')->nullable();
+            $table->string('nome_contemplado')->nullable();
+            $table->string('tema_evento')->nullable();
             $table->float('segunda_parcela')->nullable();
             $table->unsignedBigInteger('user_id')->nullable(); 
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade')->onUpdate('cascade');

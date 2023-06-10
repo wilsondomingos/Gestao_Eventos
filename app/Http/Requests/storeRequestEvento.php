@@ -34,13 +34,13 @@ class storeRequestEvento extends FormRequest
             'Cliente'=>'required',
 
             'qtdCrianca'=>'required',
-            'Contemplado'=>'required',
-            'tema_evento'=>'required',
+            'Contemplado'=>'',
+            'tema_evento'=>'',
 
-            'Cidade'=>'required',
-            'descricao'=>'required',
-            'Bairro'=>'required',
-            'Casa'=>'required',
+            'Cidade'=>'',
+            'descricao'=>'',
+            'Bairro'=>'',
+            'Casa'=>'',
 
             
         ];

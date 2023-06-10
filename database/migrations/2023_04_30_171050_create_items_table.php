@@ -16,7 +16,7 @@ class CreateItemsTable extends Migration
         Schema::create('items', function (Blueprint $table) {
             $table->id();
             $table->string('nome_item');
-            $table->integer('quantidade');
+            $table->integer('quantidade')->nullable();
             $table->timestamps();
         });
     }

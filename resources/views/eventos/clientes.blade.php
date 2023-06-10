@@ -43,7 +43,7 @@
 
                                     <div class="col-lg-12">
                                         <div class="form-group">
-                                            <label class="text-secondary">Nome</label>
+                                            <label class="text-danger">* Nome</label>
                                             <input id="name" type="text"
                                                 class="form-control @error('name') is-invalid @enderror" name="name"
                                                 value="{{ old('name') }}" required autocomplete="name" autofocus
@@ -61,7 +61,7 @@
                                             <label class="text-secondary">Email</label>
                                             <input id="email" type="email"
                                                 class="form-control @error('email') is-invalid @enderror" name="email"
-                                                value="{{ old('email') }}" required autocomplete="email"
+                                                value="{{ old('email') }}"  autocomplete="email"
                                                 placeholder="Informe o Email do Cliente">
 
                                             @error('email')
@@ -78,7 +78,7 @@
                                             <label class="text-secondary">Telefone</label>
                                             <input id="name" type="text"
                                                 class="form-control @error('Telefone') is-invalid @enderror"
-                                                name="Telefone" value="{{ old('Telefone') }}" required
+                                                name="Telefone" value="{{ old('Telefone') }}" 
                                                 autocomplete="name" autofocus
                                                 placeholder="Informe o Telefone do Cliente">
 
@@ -95,7 +95,7 @@
                                             <label class="text-secondary">BI / Passaporte</label>
                                             <input id="name" type="text"
                                                 class="form-control @error('bi') is-invalid @enderror" name="bi"
-                                                value="{{ old('bi') }}" required autocomplete="bi" autofocus
+                                                value="{{ old('bi') }}"  autocomplete="bi" autofocus
                                                 placeholder="Informe a Identidade do Cliente">
 
                                             @error('bi')
@@ -113,7 +113,7 @@
 
                                             <select class="form-control  @error('estado_civil') is-invalid @enderror"
                                                 name="estado_civil" id="">
-
+                                                <option value="">Estado Cívil</option>
                                                 <option value="Casado">Casado</option>
                                                 <option value="Divorciado">Divorciado</option>
                                                 <option value="Solteiro">Solteiro</option>
@@ -134,7 +134,7 @@
                                             <label class="text-secondary">Profissão</label>
                                             <input id="profissao" type="text"
                                                 class="form-control @error('profissao') is-invalid @enderror"
-                                                name="profissao" value="{{ old('profissao') }}" required
+                                                name="profissao" value="{{ old('profissao') }}" 
                                                 autocomplete="Casa" autofocus
                                                 placeholder="Informe a profissão do cliente">
 
@@ -154,7 +154,7 @@
 
                                             <select class="form-control  @error('nacionalidade') is-invalid @enderror"
                                             name="nacionalidade" id="">
-                                           
+                                            <option value="">Nacionalidade</option>
                                             <option value="Angolano">Angola</option>
                                             <option value="Portugues">Portugal</option>
                                             <option value="Brasileiro">Brasil</option>
@@ -440,7 +440,7 @@
                                             <label class="text-secondary">Nº Casa</label>
                                             <input id="Casa" type="text"
                                                 class="form-control @error('Casa') is-invalid @enderror" name="Casa"
-                                                value="{{ old('Casa') }}" required autocomplete="Casa" autofocus
+                                                value="{{ old('Casa') }}"  autocomplete="Casa" autofocus
                                                 placeholder="Informe o Nº da Casa do Cliente">
 
                                             @error('Casa')
@@ -456,7 +456,7 @@
                                             <label class="text-secondary">Rua</label>
                                             <input id="rua" type="text"
                                                 class="form-control @error('rua') is-invalid @enderror" name="rua"
-                                                value="{{ old('rua') }}" required autocomplete="rua" autofocus
+                                                value="{{ old('rua') }}"  autocomplete="rua" autofocus
                                                 placeholder="Informe a rua Cliente">
 
                                             @error('Casa')
@@ -473,7 +473,7 @@
                                             <label class="text-secondary">Bairro</label>
                                             <input id="Bairro" type="text"
                                                 class="form-control @error('Bairro') is-invalid @enderror" name="Bairro"
-                                                value="{{ old('Bairro') }}" required autocomplete="bi" autofocus
+                                                value="{{ old('Bairro') }}"  autocomplete="bi" autofocus
                                                 placeholder="Informe o Bairro do Cliente">
 
                                             @error('Bairro')
@@ -496,7 +496,7 @@
                                     </div>
 
                                     <div class="col-lg-12">
-                                        <label class=" mb-0 text-white">Provincia</label>
+                                        <label class=" mb-0 text-danger">* Provincia</label>
                                         <div class="form-group">
                                             <select class="form-control  @error('provincia_id') is-invalid @enderror"
                                                 name="provincia_id" id="">
@@ -667,7 +667,7 @@
                                         <label class="text-secondary">Email</label>
                                         <input id="email" type="email"
                                             class="form-control @error('email') is-invalid @enderror" name="email"
-                                            value="{{$Cli->email_cliente}}" required autocomplete="email"
+                                            value="{{$Cli->email_cliente}}"  autocomplete="email"
                                             placeholder="Informe o Email do Cliente">
 
                                         @error('email')
@@ -684,7 +684,7 @@
                                         <label class="text-secondary">Telefone</label>
                                         <input id="name" type="text"
                                             class="form-control @error('Telefone') is-invalid @enderror" name="Telefone"
-                                            value="{{$Cli->telefone_cliente}}" required autocomplete="name" autofocus
+                                            value="{{$Cli->telefone_cliente}}"  autocomplete="name" autofocus
                                             placeholder="Informe o Telefone do Cliente">
 
                                         @error('Telefone')
@@ -700,7 +700,7 @@
                                         <label class="text-secondary">BI / Passaporte</label>
                                         <input id="name" type="text"
                                             class="form-control @error('bi') is-invalid @enderror" name="bi"
-                                            value="{{$Cli->bi_cliente}}" required autocomplete="bi" autofocus
+                                            value="{{$Cli->bi_cliente}}"  autocomplete="bi" autofocus
                                             placeholder="Informe a Identidade do Cliente">
 
                                         @error('bi')
@@ -739,7 +739,7 @@
                                         <label class="text-secondary">Profissão</label>
                                         <input id="profissao" type="text"
                                             class="form-control @error('profissao') is-invalid @enderror"
-                                            name="profissao" value="{{ $Cli->Profissao_cliente}}" required autocomplete="Casa"
+                                            name="profissao" value="{{ $Cli->Profissao_cliente}}"  autocomplete="Casa"
                                             autofocus placeholder="Informe a profissão do cliente">
 
                                         @error('Casa')
@@ -1042,7 +1042,7 @@
                                         <label class="text-secondary">Nº Casa</label>
                                         <input id="Casa" type="text"
                                             class="form-control @error('Casa') is-invalid @enderror" name="Casa"
-                                            value="{{$Cli->casa_cliente}}" required autocomplete="bi" autofocus
+                                            value="{{$Cli->casa_cliente}}"  autocomplete="bi" autofocus
                                             placeholder="Informe o Nº da Casa do Cliente">
 
                                         @error('Casa')
@@ -1059,7 +1059,7 @@
                                             <label class="text-secondary">Rua</label>
                                             <input id="rua" type="text"
                                                 class="form-control @error('rua') is-invalid @enderror" name="rua"
-                                                value="{{$Cli->rua_cliente}}" required autocomplete="rua" autofocus
+                                                value="{{$Cli->rua_cliente}}"  autocomplete="rua" autofocus
                                                 placeholder="Informe a rua Cliente">
 
                                             @error('Casa')
@@ -1075,7 +1075,7 @@
                                         <label class="text-secondary">Bairro</label>
                                         <input id="Bairro" type="text"
                                             class="form-control @error('Bairro') is-invalid @enderror" name="Bairro"
-                                            value="{{$Cli->bairro_cliente}}" required autocomplete="bi" autofocus
+                                            value="{{$Cli->bairro_cliente}}"  autocomplete="bi" autofocus
                                             placeholder="Informe o Bairro do Cliente">
 
                                         @error('Bairro')
