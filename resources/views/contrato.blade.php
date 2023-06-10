@@ -215,7 +215,8 @@
 
        <div class="mt-5">
        <p style="margin-top: 200px;">
-        [Local, data e ana]</p>
+       
+        {{$eventos->casa_evento}}, {{$eventos->bairro_evento}}, {{$eventos->cidade_evento}}<?php echo date("d/m/Y",strtotime($eventos->data_aluguer)); ?> </p>
         <p></p>
         <p></p>
         <p>Contratante</p>

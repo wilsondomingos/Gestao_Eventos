@@ -18,6 +18,8 @@ class TipoSeeder extends Seeder
         DB::table('tipos')->insert(["tipo_evento"=>"Gincana"]);
         DB::table('tipos')->insert(["tipo_evento"=>"Torneio Desportivo"]);
         DB::table('tipos')->insert(["tipo_evento"=>"Oficinas"]);
+        DB::table('tipos')->insert(["tipo_evento"=>"Festa"]);
+        DB::table('tipos')->insert(["tipo_evento"=>"Outro"]);
        
     }
 }
