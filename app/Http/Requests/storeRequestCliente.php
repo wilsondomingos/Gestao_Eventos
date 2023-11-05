@@ -30,7 +30,14 @@ class storeRequestCliente extends FormRequest
             'bi'=>'required|max:14',
             'Casa'=>'required',
             'Bairro'=>'required',
-            'Cidade'=>'required',
+            'rua'=>'required',
+            'provincia_id'=>'required',
+
+            'nacionalidade'=>'required',
+            'estado_civil'=>'required',
+            'profissao'=>'required',
+
+            
         ];
     }
     public function messages(){

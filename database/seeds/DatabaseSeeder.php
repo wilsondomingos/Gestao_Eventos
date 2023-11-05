@@ -12,7 +12,7 @@ class DatabaseSeeder extends Seeder
     public function run()
     {
         $this->call(acessoSeedr::class);
-      //  $this->call(SeederPacote_item::class);
+        $this->call(ProvinciaSeeder::class);
         $this->call(TipoSeeder::class);
         $this->call(UserSeeder::class);
 

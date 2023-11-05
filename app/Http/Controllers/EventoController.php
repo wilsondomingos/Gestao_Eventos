@@ -47,6 +47,10 @@ class EventoController extends Controller
                  'eventos.primeira_parcela',
                  'eventos.segunda_parcela',
 
+                 'eventos.quantidade_de_crianca',
+                 'eventos.nome_contemplado',
+                 'eventos.tema_evento',
+
 
                  'tipos.id as id_tipo',
                  'tipos.tipo_evento',
@@ -108,10 +112,17 @@ class EventoController extends Controller
             'pacote_id' => $data['Pacote'] ,
             'cliente_id' => $data['Cliente'] ,
             'tipo_id' => $data['tipo_id'] ,
+
+            'quantidade_de_crianca' => $data['qtdCrianca'] ,
+            'nome_contemplado' => $data['Contemplado'] ,
+            'tema_evento' => $data['tema_evento'] ,
+
              'endereco_id' =>  $endereco->id ,
             
         ];
        
+
+        
       
 
 
@@ -131,6 +142,7 @@ class EventoController extends Controller
         $data = $request->all();
         $evento = \App\evento::find($id);
         $evento->segunda_parcela = $data['segunda_parcela'];
+        $evento->estado=2; 
         $evento->update($data);
 
         flash('Evento Finalizado com sucesso')->success();
@@ -158,6 +170,7 @@ class EventoController extends Controller
     {
         $eventos = DB::table('eventos')
         ->join('clientes', 'clientes.id', '=', 'eventos.cliente_id')
+        ->join('endereco_clientes', 'endereco_clientes.id', '=', 'clientes.endereco_cliente_id')
         ->join('tipos', 'tipos.id', '=', 'eventos.tipo_id')
         ->join('users', 'users.id', '=', 'eventos.user_id')
         ->join('pacotes', 'pacotes.id', '=', 'eventos.pacote_id')
@@ -181,6 +194,7 @@ class EventoController extends Controller
 
                  'pacotes.id as id_pacote',
                  'pacotes.nome_pacote',
+                 'pacotes.preco_pacote',
                  'enderecos.id as id_endereco',
                  'enderecos.casa_evento',
                  'enderecos.bairro_evento',
@@ -193,6 +207,11 @@ class EventoController extends Controller
                  'clientes.email_cliente',
                  'clientes.telefone_cliente',
                  'clientes.bi_cliente',
+
+                 'endereco_clientes.id as id_endereco_clientes',
+                 'endereco_clientes.casa_cliente',
+                 'endereco_clientes.cidade_cliente',
+                 'endereco_clientes.bairro_cliente',
                 )
          ->where('eventos.id','=',$id)
         ->get();
@@ -202,10 +221,13 @@ class EventoController extends Controller
         $evento = \App\evento::all();
         $user =  \App\User::all();
         $endereco = \App\endereco::all();
-       // dd($eventos);
+        $item = \App\item::all();
+        $pacote_item = \App\pacote_item::all();
+        
+        //dd($eventos,$item,$pacote_item);
 
 
-        $pdf=PDF::loadView('comprovativo');
+        $pdf=PDF::loadView('comprovativo',compact('eventos','tipo','cliente','pacote','item','user','endereco','pacote_item'));
         $pdf->setPaper('a4','portrait');
         return $pdf->stream('comprovativo.pdf');
     }
@@ -217,9 +239,81 @@ class EventoController extends Controller
      * @param  \App\evento  $evento
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, evento $evento)
+    public function contrato($id)
     {
-        //
+
+        $eventos = DB::table('eventos')
+        ->join('clientes', 'clientes.id', '=', 'eventos.cliente_id')
+        ->join('endereco_clientes', 'endereco_clientes.id', '=', 'clientes.endereco_cliente_id')
+        ->join('tipos', 'tipos.id', '=', 'eventos.tipo_id')
+        ->join('users', 'users.id', '=', 'eventos.user_id')
+        ->join('pacotes', 'pacotes.id', '=', 'eventos.pacote_id')
+        ->join('enderecos', 'enderecos.id', '=', 'eventos.endereco_id')
+        ->join('provincias', 'provincias.id', '=', 'endereco_clientes.provincia_id')
+        
+        ->select('eventos.id as id_evento',
+                 'eventos.data_aluguer',
+                 'eventos.hora_aluguer',
+                 'eventos.data_entrega',
+                 'eventos.hora_entrega',
+                 'eventos.descricao',
+                 'eventos.estado',
+                 'eventos.primeira_parcela',
+                 'eventos.segunda_parcela',
+                 'eventos.quantidade_de_crianca',
+                 'eventos.nome_contemplado',
+                 'eventos.tema_evento',
+
+
+
+                 'tipos.id as id_tipo',
+                 'tipos.tipo_evento',
+
+                 'users.id as id_user',
+                 'users.name',
+
+                 'pacotes.id as id_pacote',
+                 'pacotes.nome_pacote',
+                 'pacotes.preco_pacote',
+                 'enderecos.id as id_endereco',
+                 'enderecos.casa_evento',
+                 'enderecos.bairro_evento',
+                 'enderecos.cidade_evento',
+
+
+
+                 'clientes.id',
+                 'clientes.nome_cliente',
+                 'clientes.email_cliente',
+                 'clientes.telefone_cliente',
+                 'clientes.bi_cliente',
+                 'clientes.nacionalidade_cliente',
+                 'clientes.estado_civil_cliente',
+                 'clientes.Profissao_cliente',
+
+                 'endereco_clientes.id as id_endereco_clientes',
+                 'endereco_clientes.casa_cliente',
+                 'endereco_clientes.rua_cliente',
+                 'endereco_clientes.cidade_cliente',
+                 'endereco_clientes.bairro_cliente',
+
+                 
+                 
+                
+               
+
+                 'provincias.id as provincia_id',
+                 'provincias.provincia',
+                )
+         ->where('eventos.id','=',$id)
+        ->get();
+
+        //dd($eventos);
+        $pdf=PDF::loadView('contrato',compact('eventos'));
+        $pdf->setPaper('a4','portrait');
+        return $pdf->stream('contrato.pdf');
+
+        
     }
 
     /**

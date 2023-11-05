@@ -23,6 +23,9 @@ class CreateEventosTable extends Migration
             $table->string('descricao');
             $table->integer('estado');
             $table->float('primeira_parcela');
+            $table->integer('quantidade_de_crianca');
+            $table->string('nome_contemplado');
+            $table->string('tema_evento');
             $table->float('segunda_parcela')->nullable();
             $table->unsignedBigInteger('user_id')->nullable(); 
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade')->onUpdate('cascade');

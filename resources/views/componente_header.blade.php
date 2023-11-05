@@ -35,7 +35,10 @@
                 <div class="sidebar-brand-icon rotate-n-15">
                    
                 </div>
-                <div class="sidebar-brand-text mx-3">Thay <sup>Eventos</sup></div>
+                <div class="text-center">
+            <h1 class="h4 text-white mb-2 mt-4 " style=" font-weight: bolder; font-size: 15px;">Thay <b style="color: rgb(51, 50, 50); font-weight: bolder;"> Eventos></b></h1>
+            <h1 class="h4 " style=" font-weight: bolder; color: white; font-size: 7px; margin-left: 60px;">Aluguer de Brinquedos</h1>
+        </div>
             </a>
 
             <!-- Divider -->
@@ -47,17 +50,17 @@
                     <i class="fas fa-fw fa-tachometer-alt"></i>
                     <span>Painel</span></a>
             </li>
-
+            @if(Auth::user()->acesso_id == 1)
             <!-- Divider -->
             <hr class="sidebar-divider">
-
+  <!-- Nav Item - Pages Collapse Menu -->
+         
             <!-- Heading -->
             <div class="sidebar-heading">
                 Administração
             </div>
 
-            <!-- Nav Item - Pages Collapse Menu -->
-            @if(Auth::user()->acesso_id == 1)
+          
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo"
                     aria-expanded="true" aria-controls="collapseTwo">
@@ -73,7 +76,7 @@
                 </div>
             </li>
             @endif
-
+            @if(Auth::user()->acesso_id == 1)
             <!-- Nav Item - Utilities Collapse Menu -->
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities"
@@ -81,21 +84,23 @@
                     <i class="fas fa-fw fa-wrench"></i>
                     <span>Estatistica</span>
                 </a>
+                
                 <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities"
                     data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
                      
-                        <a class="collapse-item" href="utilities-other.html"><i class="fa-sharp fa-solid fa-file-pdf mr-3"></i>Relatórios</a>
+                        <a class="collapse-item" href="{{route('Relatorio')}}"><i class="fa-sharp fa-solid fa-file-pdf mr-3"></i>Relatórios</a>
                     </div>
                 </div>
+              
             </li>
-
+        
           
 
 
             <!-- Divider -->
             <hr class="sidebar-divider d-none d-md-block">
-
+            @endif
             <!-- Sidebar Toggler (Sidebar) -->
             <div class="text-center d-none d-md-inline">
                 <button class="rounded-circle border-0" id="sidebarToggle"></button>

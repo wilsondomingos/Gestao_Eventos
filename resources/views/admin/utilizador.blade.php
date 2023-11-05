@@ -29,7 +29,7 @@
 
                 <div class="modal fade" id="add" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
                     <div class="modal-dialog">
-                        <div class="modal-content">
+                        <div class="modal-content" style="width: 70vw; position: relative; right: 10vw;">
                             <div class="modal-header">
                                 <h5 class="modal-title" id="exampleModalLabel">Registar Utilizadores</h5>
                                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -197,7 +197,7 @@
             <div class="modal fade" id="edit{{$us->id}}" tabindex="-1" aria-labelledby="exampleModalLabel"
                 aria-hidden="true">
                 <div class="modal-dialog">
-                    <div class="modal-content">
+                    <div class="modal-content" style="width: 70vw; position: relative; right: 10vw;">
                         <div class="modal-header">
                             <h5 class="modal-title" id="exampleModalLabel">Editar Utilizador </h5>
                             <button type="button" class="close" data-dismiss="modal" aria-label="Close">

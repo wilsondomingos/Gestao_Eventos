@@ -30,14 +30,16 @@
 
 </head>
 
-<body class="bg-gradient-primary" >
+<body class="" >
 
     <div class="container">
         <div class="text-center">
-            <h1 class="h4 text-white mb-2 mt-4">Thay Eventos</h1>
+            <h1 class="h4 text-white mb-2 mt-4 text-primary" style=" font-weight: bolder;">Thay <b style="color: black; font-weight: bolder;"> Eventos></b></h1>
+            <h1 class="h4 " style=" font-weight: bolder; color: #000; font-size: 10px; margin-left: 60px;">Aluguer de Brinquedos</h1>
+        </div>
         </div>
         <!-- Outer Row -->
-        <div class="row justify-content-center">
+        <div class="row justify-content-center ">
 
             <div class="col-xl-10 col-lg-12 col-md-9">
 
@@ -45,7 +47,14 @@
                     <div class="card-body p-0">
                         <!-- Nested Row within Card Body -->
                         <div class="row">
-                            <div class="col-lg-6 d-none d-lg-block bg-login-image"></div>
+                            <div class="col-lg-6 d-none d-lg-block  bg-gradient-primary">
+                                <p style="color: white; font-size: 30px; 
+                                margin-left: 14px; margin-top: 15px; font-weight: bolder;" >Brinque Mais!</p>
+                                <hr style="background-color: white; margin-left: 1vw;">
+                                <h6 style="color: white; margin: 10px; text-align: justify; font-size: 10px;">O presente instrumento tem como objeto a prestação de serviços de recreação infantil,
+                                     incluindo brincadeiras, teatro de fantoches, pintura facial e entre outras atividades</h6>
+                               
+                            </div>
                             <div class="col-lg-6">
                                 <div class="p-5">
                                     <div class="text-center">

@@ -28,8 +28,8 @@
 
 
             <div class="modal fade" id="add" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                <div class="modal-dialog">
-                    <div class="modal-content">
+                <div class="modal-dialog" >
+                    <div class="modal-content" style="width: 70vw; position: relative; right: 10vw;">
                         <div class="modal-header">
                             <h5 class="modal-title" id="exampleModalLabel">Registar Eventos</h5>
                             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -226,6 +226,52 @@
 
                                     <div class="col-lg-12">
                                         <div class="form-group">
+                                            <label class="text-secondary">Nome do Contemplado</label>
+                                            <input id="Contemplado" type="text"
+                                                class="form-control @error('Contemplado') is-invalid @enderror" name="Contemplado"
+                                                value="{{ old('Contemplado') }}" required autocomplete="bi" autofocus
+                                                placeholder="Informe o nome do Contemplado">
+
+                                            @error('Contemplado')
+                                            <span class="invalid-feedback" role="alert">
+                                                <strong>{{ $message }}</strong>
+                                            </span>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12">
+                                        <div class="form-group">
+                                            <label class="text-secondary">Quantidade de Crianças</label>
+                                            <input id="qtdCrianca" type="number"
+                                                class="form-control @error('qtdCrianca') is-invalid @enderror" name="qtdCrianca"
+                                                value="{{ old('qtdCrianca') }}" required autocomplete="bi" autofocus
+                                                placeholder="Informe a quantidade de criança">
+
+                                            @error('qtdCrianca')
+                                            <span class="invalid-feedback" role="alert">
+                                                <strong>{{ $message }}</strong>
+                                            </span>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12">
+                                        <div class="form-group">
+                                            <label class="text-secondary">Tema do Evento</label>
+                                            <input id="tema_evento" type="text"
+                                                class="form-control @error('tema_evento') is-invalid @enderror" name="tema_evento"
+                                                value="{{ old('tema_evento') }}" required autocomplete="bi" autofocus
+                                                placeholder="Informe o tema do evento">
+
+                                            @error('tema_evento')
+                                            <span class="invalid-feedback" role="alert">
+                                                <strong>{{ $message }}</strong>
+                                            </span>
+                                            @enderror
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-12">
+                                        <div class="form-group">
                                             <label class="text-secondary">Nº Casa</label>
                                             <input id="Casa" type="text"
                                                 class="form-control @error('Casa') is-invalid @enderror" name="Casa"
@@ -272,7 +318,7 @@
                                     </div>
                                     <div class="col-lg-12">
                                     <div class="form-group">
-                                        <label for="exampleFormControlTextarea1">Descricão</label>
+                                        <label for="exampleFormControlTextarea1">Descrição</label>
                                         <textarea class="form-control" id="exampleFormControlTextarea1" rows="3" name="descricao"></textarea>
                                     </div>
                                     </div>
@@ -324,6 +370,7 @@
                 <th scope="col">Valor</th>
                 <th scope="col">Ver</th>
                 <th scope="col">Pdf</th>
+                <th scope="col">Contrato</th>
                 <th scope="col">Finalizar</th>
 
             </tr>
@@ -352,11 +399,17 @@
 
                         <td><a href="{{asset('/comprovativo')}}/{{$ev->id}}" target="_blank">
                         <i class="fa-sharp fa-solid fa-file-pdf fa-2xl"></i></a></td>
-              
 
+
+                        <td><a href="{{asset('/contrato')}}/{{$ev->id}}" target="_blank">
+                            <i class="fa-sharp fa-solid fa-file-word fa-2xl"></i></a></td>
+              
+                        @if($ev->estado==1)
                 <td><a href="" data-toggle="modal" data-target="#edit{{$ev->id}}"><i
                             class="fa-solid fa-pen-to-square fa-2xl"></i></a></td>
-
+                            @else
+                            <td><i class="fa-sharp fa-solid fa-check fa-2xl" style="color: #6dec18;"></i></td>
+                            @endif
             </tr>
 
         </tbody>
@@ -364,7 +417,7 @@
 
         <div class="modal fade" id="ver{{$ev->id}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
             <div class="modal-dialog">
-                <div class="modal-content">
+                <div class="modal-content" style="width: 70vw; position: relative; right: 10vw;">
                     <div class="modal-header">
                         <h5 class="modal-title" id="exampleModalLabel">Detalhes de Eventos </h5>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -375,8 +428,13 @@
                 @if(isset($eventos))
               @foreach($eventos as $even)
               @if($ev->id == $even->id_evento)
-               <p>Utilizador: {{$even->name}}</p>
-             
+
+              <p>Tema do Evento: {{$even->tema_evento}}</p>
+              <p>Contemplado: {{$even->nome_contemplado}}</p>
+              <p>Quantidade de Criança: {{$even->quantidade_de_crianca}}</p>
+
+               
+             <hr>
                <p>Pacote:  {{$even->nome_pacote}}</p>
       
                <p>Cliente:  {{$even->nome_cliente}}</p>
@@ -389,6 +447,9 @@
                Descrição:
                
              <p style="text-align: justify;">{{$even->descricao}}</p>
+
+             <hr>
+             <p>Utilizador: {{$even->name}}</p>
              @endif
              @endforeach
                 @endif
@@ -404,7 +465,7 @@
 
         <div class="modal fade" id="edit{{$ev->id}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
             <div class="modal-dialog">
-                <div class="modal-content">
+                <div class="modal-content" style="width: 70vw; position: relative; right: 10vw;">
                     <div class="modal-header">
                         <h5 class="modal-title" id="exampleModalLabel">Finalizar Evento </h5>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">

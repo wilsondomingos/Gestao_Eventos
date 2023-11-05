@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use Auth;
 use App\item;
 use Illuminate\Http\Request;
 use App\Http\Requests\storeRequestBrinquedo;
@@ -15,8 +15,12 @@ class ItemController extends Controller
      */
     public function index()
     {
+        if(auth::user()->acesso_id ==1){
         $item = \App\item::all();
         return view('admin.brinquedos', compact('item'));
+
+    }
+    return redirect()->route('/');
     }
 
     /**
@@ -26,6 +30,7 @@ class ItemController extends Controller
      */
     public function create(storeRequestBrinquedo $request)
     {
+        if(auth::user()->acesso_id ==1){
         $data = $request->all();
         $item=[
             'nome_item' => $data['nome_bringuedo'] ,
@@ -34,6 +39,8 @@ class ItemController extends Controller
         $items=item::create($item);
         flash('Brinquedo Registado com sucesso')->success();
         return redirect()->back();
+    }
+    return redirect()->route('/');
     }
 
     /**
@@ -66,12 +73,15 @@ class ItemController extends Controller
      */
     public function edit(updateRequestBrinquedo $request, $id)
     {
+        if(auth::user()->acesso_id ==1){
         $item = \App\item::find($id);
         $item->nome_item =$request->nome_bringuedo;
         $item->quantidade =$request->quantidade;
         $item->update();
         flash('Brinquedo Actualizado com sucesso')->success();
         return redirect()->back();
+    }
+    return redirect()->route('/');
     }
 
     /**

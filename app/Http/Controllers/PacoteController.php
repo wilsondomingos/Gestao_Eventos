@@ -5,6 +5,7 @@ use App\item;
 use App\pacote;
 use App\pacote_item;
 use \DB;
+use Auth;
 use Illuminate\Http\Request;
 use App\Http\Requests\storeRequestPacote;
 use App\Http\Requests\updateRequestPacote;
@@ -17,11 +18,13 @@ class PacoteController extends Controller
      */
     public function index()
     {
-
+        if(auth::user()->acesso_id ==1){
         $item = \App\item::all();
         $Pacote_item = \App\pacote_item::all();
         $Pacotes = \App\pacote::all();
         return view('admin.pacotes', compact('item','Pacote_item','Pacotes'));
+    }
+    return redirect()->route('/');
      
     }
 
@@ -33,7 +36,7 @@ class PacoteController extends Controller
     public function create(storeRequestPacote $request)
     {
 
-
+        if(auth::user()->acesso_id ==1){
         $data = $request->all();
 
         //dd($data);
@@ -48,6 +51,8 @@ class PacoteController extends Controller
 
         flash('Pacode de Brinquedo Registado com sucesso')->success();
         return redirect()->back();
+    }
+    return redirect()->route('/');
     }
 
 
@@ -81,6 +86,7 @@ class PacoteController extends Controller
      */
     public function edit(updateRequestPacote $request, $id)
     {
+        if(auth::user()->acesso_id ==1){
         $data = $request->all();
         $Pacote = \App\pacote::find($id);
        
@@ -94,6 +100,8 @@ class PacoteController extends Controller
         flash('Pacote de Brinquedo Actualizado com sucesso')->success();
         //return redirect()->back();
         return redirect()->route('pacote');
+    }
+    return redirect()->route('/');
     }
 
     /**
