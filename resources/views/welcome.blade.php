@@ -1,126 +1,58 @@
 @component('componente_header')
- @endcomponent
- 
+@endcomponent
 
-                <!-- Begin Page Content -->
-                <div class="container-fluid">
 
-                
+        <!-- ================= DASHBOARD ================= -->
+        <main class="flex-1 p-6">
 
-                  
-                    <div class="row">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-                        <!-- Content Column -->
-                        <div class="col-lg-12 mb-4" >
-
-                         
-
-                            <!-- Color System -->
-                            <div class="row">
-                               
-                                <div class="col-xl-6 col-md-6 mb-4">
-                                    <a href="{{route('Eventos')}}">
-                                    <div class="card border-left-dark shadow h-100  py-2" >
-                                        <div class="card-body">
-                                            <div class="row no-gutters align-items-center">
-                                                <div class="col mr-2">
-                                                   
-                                                   
-                                              
-                                                    <div class="text-xs font-weight-bold text-dark text-uppercase mb-1" >
-                                                        Eventos</div>
-                                                    
-                                                </div>
-                                                <i class="fa-sharp fa-solid fa-calendar-days fa-2xl"></i>
-                                                <!-- Counter - Alerts -->
-                                                <span class="badge badge-danger badge-counter">3+</span>
-                                                <div class="col-auto">
-                                                    
-                                                    
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </a>
-                                </div>
-                           
-
-                                <div class="col-xl-6 col-md-6 mb-4">
-                                    <a href="{{route('cliente')}}">
-                                    <div class="card border-left-dark shadow h-100 py-2" >
-                                        <div class="card-body">
-                                            <div class="row no-gutters align-items-center">
-                                                <div class="col mr-2">
-                                                    <div class="text-xs font-weight-bold text-dark text-uppercase mb-1">
-                                                        
-                                                        Clientes</div>
-                                                   
-                                                </div>
-                                                <i class="fa-sharp fa-solid fa-users fa-2xl"></i>
-                                                <!-- Counter - Alerts -->
-                                                <span class="badge badge-danger badge-counter">3+</span>
-                                                <div class="col-auto">
-                                                 
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </a>
-                                </div>
-                                @if(Auth::user()->acesso_id == 1)
-                                <div class="col-xl-6 col-md-6 mb-4">
-                                    <a href="{{route('pacote')}}">
-                                    <div class="card border-left-dark shadow h-100 py-2" >
-                                        <div class="card-body">
-                                            <div class="row no-gutters align-items-center">
-                                                <div class="col mr-2">
-                                                    <div class="text-xs font-weight-bold text-dark text-uppercase mb-1">
-                                                        Pacotes</div>
-                                                   
-                                                </div>
-                                                <i class="fa-solid fa-box fa-2xl"></i>
-                                                <div class="col-auto">
-                                               
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </a>
-                                </div>
-                                @endif
-                                @if(Auth::user()->acesso_id == 1)
-                                <div class="col-xl-6 col-md-6 mb-4">
-                                    <a href="{{route('brinquedos')}}">
-                                    <div class="card border-left-dark shadow h-100 py-2" >
-                                        <div class="card-body">
-                                            <div class="row no-gutters align-items-center">
-                                                <div class="col mr-2">
-                                                    <div class="text-xs font-weight-bold text-dark text-uppercase mb-1">
-                                                        Brinquedos</div>
-                                                    
-                                                </div>
-                                                <div class="col-auto">
-                                                <i class="fa-solid fa-horse fa-2xl"></i>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </a>
-                                </div>
-                                @endif
-                            </div>
-                            
-
-                        </div>
-
+                <!-- Eventos -->
+                <a href="{{ route('Eventos') }}"
+                   class="bg-white rounded-2xl shadow hover:shadow-xl transition p-6 flex justify-between items-center border-l-8 border-indigo-500">
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800">Eventos</h3>
+                        <p class="text-sm text-gray-500">Gestão de eventos</p>
                     </div>
+                    <i class="fa-solid fa-calendar-days text-3xl text-indigo-500"></i>
+                </a>
 
-                </div>
-                <!-- /.container-fluid -->
+                <!-- Clientes -->
+                <a href="{{ route('cliente') }}"
+                   class="bg-white rounded-2xl shadow hover:shadow-xl transition p-6 flex justify-between items-center border-l-8 border-pink-500">
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800">Clientes</h3>
+                        <p class="text-sm text-gray-500">Lista de clientes</p>
+                    </div>
+                    <i class="fa-solid fa-users text-3xl text-pink-500"></i>
+                </a>
+
+              
+                <!-- Pacotes -->
+                <a href="{{ route('pacote') }}"
+                   class="bg-white rounded-2xl shadow hover:shadow-xl transition p-6 flex justify-between items-center border-l-8 border-amber-500">
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800">Pacotes</h3>
+                        <p class="text-sm text-gray-500">Serviços combinados</p>
+                    </div>
+                    <i class="fa-solid fa-box text-3xl text-amber-500"></i>
+                </a>
+
+                <!-- Brinquedos -->
+                <a href="{{ route('brinquedos') }}"
+                   class="bg-white rounded-2xl shadow hover:shadow-xl transition p-6 flex justify-between items-center border-l-8 border-green-500">
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800">Brinquedos</h3>
+                        <p class="text-sm text-gray-500">Inventário</p>
+                    </div>
+                    <i class="fa-solid fa-horse text-3xl text-green-500"></i>
+                </a>
+              
 
             </div>
-            <!-- End of Main Content -->
 
-           
+        </main>
+
+       
 @component('componente_footer')
- @endcomponent
+@endcomponent

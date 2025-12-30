@@ -1,288 +1,194 @@
-@component('componente_header')
-@endcomponent
-<div class="content-page">
-    <div class="container-fluid">
+<body class="flex flex-col min-h-screen">
 
-        
+    @component('componente_header')
+    @endcomponent
 
-        <div class="container-fluid d-flex d-flex justify-content-between">
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div class="flex-grow min-h-screen bg-gray-100 px-4 sm:px-6 py-6" x-data="{ openAdd:false, openEdit:null }">
 
-        <div class="header-title">
-            <h4 class="card-title">Briquedos</h4>
-        </div>
-        <a href="#" type="button" data-toggle="modal" data-target="#add"><i
-                        class="fa-solid fa-circle-plus fa-2xl"></i> </a>
+        {{-- HEADER --}}
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+            <h1 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
+                <i class="fa-solid fa-horse text-indigo-600"></i>
+                Brinquedos
+            </h1>
 
-            </div>
-
-            <div class="container">
-    @include('flash::message')
-
-   
-</div>
-
-        <div class="header-action">
-            <div class="header-action mr-5">
-                
-
-
-                <div class="modal fade" id="add" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                    <div class="modal-dialog">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h5 class="modal-title" id="exampleModalLabel">Registar Brinquedos</h5>
-                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                    <span aria-hidden="true">&times;</span>
-                                </button>
-                            </div>
-                            <div class="modal-body" style="">
-                                <form method="POST" action="{{ asset('register_brinquedos') }}">
-                                    @csrf
-                                    <div class="row">
-
-                                        <div class="col-lg-12">
-                                            <div class="form-group">
-                                                <label class="text-danger">* Nome do Brinquedo</label>
-                                                <input id="name" type="text"
-                                                    class="form-control @error('nome_bringuedo') is-invalid @enderror" name="nome_bringuedo"
-                                                    value="{{ old('nome_bringuedo') }}" required autocomplete="nome_bringuedo" autofocus
-                                                    placeholder="Informe o Nome do brinquedo">
-
-                                                @error('nome_bringuedo')
-                                                <span class="invalid-feedback" role="alert">
-                                                    <strong>{{ $message }}</strong>
-                                                </span>
-                                                @enderror
-                                            </div>
-                                        </div>
-
-                                        <div class="col-lg-12">
-                                            <div class="form-group">
-                                                <label class="text-secondary">Quantidade do Brinquedo</label>
-                                                <input id="name" type="number"
-                                                    class="form-control @error('quantidade') is-invalid @enderror" name="quantidade"
-                                                    value="{{ old('quantidade') }}"  autocomplete="quantidade" autofocus
-                                                    placeholder="Informe a Quantidade do brinquedo">
-
-                                                @error('quantidade')
-                                                <span class="invalid-feedback" role="alert">
-                                                    <strong>{{ $message }}</strong>
-                                                </span>
-                                                @enderror
-                                            </div>
-                                        </div>
-                                        
-                                        
-
-                                       
-                                  
-
-                                    <button type="submit" class="btn btn-primary btn-block mt-2">
-                                        Registar
-                                    </button>
-                                    <a href="{{route('brinquedos')}}" class="btn btn-danger btn-block mt-2">
-                                        Voltar
-                                    </a>
-                                    <div class="col-lg-12 mt-3">
-
-                                    </div>
-                                </form>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-    <div class="col-xl-12 col-md-12 mb-4">
-    <div class="card  shadow h-100 py-2">
-        <div class="card-body">
-            <div class="row no-gutters align-items-center">
-                <div class="col mr-2">
-
-                <div class="card-body">
-        <div class="collapse" id="table-1">
-            <div class="card"><kbd class="bg-dark">
-                    <pre id="tables" class="text-white"></pre>
-                </kbd></div>
+            <button @click="openAdd=true" class="inline-flex items-center gap-2
+                       bg-indigo-600 text-white
+                       px-5 py-2.5 rounded-lg
+                       shadow hover:bg-indigo-700 transition">
+                <i class="fa-solid fa-circle-plus"></i>
+                Novo Brinquedo
+            </button>
         </div>
 
-        <table class="table">
-            <thead>
-                <tr>
-                    <th scope="col">Nª</th>
-                    <th scope="col">Nome do Brinquedo</th>
-                    <th scope="col">Quantidade</th>
-                    
-                    <th scope="col">Editar</th>
+        {{-- FLASH --}}
+        @include('flash::message')
 
-                </tr>
-            </thead>
-      
-            @if(isset($item))
-            @foreach($item as $it)
-            <tbody>
-                <tr>
+        {{-- DESKTOP TABLE --}}
+        <div class="hidden sm:block bg-white rounded-xl shadow">
+            <table class="w-full text-sm">
+                <thead class="bg-gray-800 text-white">
+                    <tr>
+                        <th class="px-5 py-3 text-left">#</th>
+                        <th class="px-5 py-3 text-left">Nome</th>
+                        <th class="px-5 py-3 text-left">Quantidade</th>
+                        <th class="px-5 py-3 text-left">Preço</th>
+                        <th class="px-5 py-3 text-center">Ações</th>
+                    </tr>
+                </thead>
 
-                    <td>{{$it->id}}</td>
-                  
-                    <td>{{$it->nome_item}}</td>
-                    <td>{{$it->quantidade}}</td>
-                    
-                    <td><a href="" data-toggle="modal" data-target="#edit{{$it->id}}"><i
-                                class="fa-solid fa-pen-to-square fa-2xl"></i></a></td>
-
-                </tr>
-
-            </tbody>
-           
-
-
-
-
-
-
-            <div class="modal fade" id="edit{{$it->id}}" tabindex="-1" aria-labelledby="exampleModalLabel"
-                aria-hidden="true">
-                <div class="modal-dialog">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="exampleModalLabel">Editar Brinquedos </h5>
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
+                <tbody class="divide-y">
+                    @foreach($item ?? [] as $it)
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-5 py-3">{{ $it->id }}</td>
+                        <td class="px-5 py-3 font-medium text-gray-800">
+                            {{ $it->nome_item }}
+                        </td>
+                        <td class="px-5 py-3">{{ $it->quantidade }}</td>
+                        <td class="px-5 py-3">{{ $it->preco_pacote ?? '0.00' }}</td>
+                        <td class="px-5 py-3 text-center">
+                            <button @click="openEdit={{ $it->id }}" class="text-indigo-600 hover:text-indigo-800">
+                                <i class="fa-solid fa-pen-to-square text-lg"></i>
                             </button>
-                        </div>
-                        <div class="modal-body">
-                            <form method="POST" action="{{ asset('editar_brinquedo') }}/{{$it->id}}">
-                                @csrf
-                                <div class="row">
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
 
-                                <div class="col-lg-12">
-                                            <div class="form-group">
-                                                <label class="text-secondary">Nome do Brinquedo</label>
-                                                <input id="name" type="text"
-                                                    class="form-control @error('nome_bringuedo') is-invalid @enderror" required name="nome_bringuedo"
-                                                    value="{{$it->nome_item}}" >
+        {{-- MOBILE CARDS --}}
+        <div class="sm:hidden grid gap-4">
+            @foreach($item ?? [] as $it)
+            <div class="bg-white rounded-xl shadow p-4">
+                <div class="flex justify-between items-center mb-2">
+                    <h2 class="font-semibold text-gray-800">
+                        {{ $it->nome_item }}
+                    </h2>
 
-                                                @error('nome_bringuedo')
-                                                <span class="invalid-feedback" role="alert">
-                                                    <strong>{{ $message }}</strong>
-                                                </span>
-                                                @enderror
-                                            </div>
-                                        </div>
-                                        
-                                        <div class="col-lg-12">
-                                            <div class="form-group">
-                                                <label class="text-secondary">Quantidade do Brinquedo</label>
-                                                <input id="name" type="number"
-                                                    class="form-control @error('quantidade') is-invalid @enderror" name="quantidade"
-                                                    value="{{$it->quantidade}}" required autocomplete="quantidade" autofocus
-                                                    placeholder="Informe a Quantidade do brinquedo">
-
-                                                @error('quantidade')
-                                                <span class="invalid-feedback" role="alert">
-                                                    <strong>{{ $message }}</strong>
-                                                </span>
-                                                @enderror
-                                            </div>
-                                        </div>
-                             
-
-                                <button type="submit" class="btn btn-primary btn-block mt-2">
-                                    Salvar Configurações
-                                </button>
-                                <a href="{{route('brinquedos')}}" class="btn btn-danger btn-block mt-2">
-                                    Voltar
-                                </a>
-                                <div class="col-lg-12 mt-3">
-
-                                </div>
-                            </form>
-                        </div>
-                      
-                    </div>
+                    <button @click="openEdit={{ $it->id }}" class="text-indigo-600">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </button>
                 </div>
+
+                <p class="text-sm text-gray-600">
+                    Quantidade: <span class="font-bold text-gray-800">{{ $it->quantidade }}</span>
+                </p>
+                <p class="text-sm text-gray-600">
+                    Preço: <span class="font-bold text-gray-800">{{ $it->preco ?? '0.00' }}</span>
+                </p>
             </div>
             @endforeach
+        </div>
+
+        {{-- MODAL ADD --}}
+        <div x-show="openAdd" x-cloak class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+            <div class="bg-white w-full max-w-md rounded-xl shadow-lg p-6">
+
+                <h2 class="text-lg font-semibold mb-4">
+                    Registar Brinquedo
+                </h2>
+
+                <form method="POST" action="{{ asset('register_brinquedos') }}" enctype="multipart/form-data">
+                    @csrf
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-1">Nome do Brinquedo *</label>
+                        <input type="text" name="nome_bringuedo" required placeholder="Informe o nome"
+                            class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-1">Quantidade</label>
+                        <input type="number" name="quantidade" placeholder="0"
+                            class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-1">Preço</label>
+                        <input type="text" name="preco" placeholder="0.00 KZ"
+                            class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-1">Imagem</label>
+                        <input type="file" name="imagem"
+                            class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                    </div>
+
+                    <div class="flex justify-end gap-3">
+                        <button type="button" @click="openAdd=false"
+                            class="px-4 py-2 bg-gray-300 rounded-lg">Cancelar</button>
+                        <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded-lg">Registar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+      {{-- MODAL EDIT --}}
+@foreach($item ?? [] as $it)
+<div x-show="openEdit === {{ $it->id }}" x-cloak
+     class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xl rounded-xl shadow-lg p-6">
+
+        <h2 class="text-lg font-semibold mb-4">
+            Editar Brinquedo
+        </h2>
+
+        <form method="POST" action="{{ asset('editar_brinquedo') }}/{{ $it->id }}"
+              enctype="multipart/form-data">
+            @csrf
+
+            {{-- Imagem atual --}}
+            @if(!empty($it->imagem))
+            <div class="mb-4 flex justify-center">
+                <img src="{{ asset('storage/brinquedos/' . $it->imagem) }}" alt="Imagem do Brinquedo"
+                     class="w-48 h-48 object-cover rounded-lg border">
+            </div>
             @endif
-        </table>
-    </div>
-                </div>
+
+            <div class="mb-4">
+                <label class="block text-sm font-medium mb-1">Nome</label>
+                <input type="text" name="nome_bringuedo" required value="{{ $it->nome_item }}"
+                       class="w-full border rounded-lg px-3 py-2">
             </div>
 
-        </div>
-    </div>
-</div>
+            <div class="mb-4">
+                <label class="block text-sm font-medium mb-1">Quantidade</label>
+                <input type="number" name="quantidade" required value="{{ $it->quantidade }}"
+                       class="w-full border rounded-lg px-3 py-2">
+            </div>
 
+            <div class="mb-4">
+                <label class="block text-sm font-medium mb-1">Preço</label>
+                <input type="text" name="preco" value="{{ $it->preco ?? '' }}" placeholder="0.00 KZ"
+                       class="w-full border rounded-lg px-3 py-2">
+            </div>
 
-</div>
+            <div class="mb-4">
+                <label class="block text-sm font-medium mb-1">Alterar Imagem</label>
+                <input type="file" name="imagem" class="w-full border rounded-lg px-3 py-2">
+            </div>
 
-
-
-
-
-
-<div class="modal fade" id="ver" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">Detalhes de Eventos</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
+            <div class="flex justify-end gap-3">
+                <button type="button" @click="openEdit=null" class="px-4 py-2 bg-gray-300 rounded-lg">
+                    Cancelar
+                </button>
+                <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded-lg">
+                    Salvar
                 </button>
             </div>
-            <div class="modal-body">
-
-
-
-
-
-                <table class="table">
-                    <thead>
-                        <tr>
-                            <th scope="col">Data de Entrega</th>
-                            <th scope="col">Hora de Entrega</th>
-                            <th scope="col">Data de Devolução</th>
-                            <th scope="col">Hora de Devolução</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        <tr>
-                            <td>22-03-2023</td>
-                            <td>11:20</td>
-                            <td>23-03-2023</td>
-                            <td>11:20</td>
-                        </tr>
-
-                        <tr>
-                            <td>22-03-2023</td>
-                            <td>11:20</td>
-                            <td>23-03-2023</td>
-                            <td>11:20</td>
-                        </tr>
-
-                        <tr>
-                            <td>22-03-2023</td>
-                            <td>11:20</td>
-                            <td>23-03-2023</td>
-                            <td>21:20</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">Sair</button>
-
-            </div>
-        </div>
+        </form>
     </div>
 </div>
+@endforeach
 
 
-@component('componente_footer')
-@endcomponent
+
+    </div>
+
+    @component('componente_footer')
+    @endcomponent
+
+</body>

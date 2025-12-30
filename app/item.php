@@ -9,7 +9,7 @@ class item extends Model
 
     protected $table = 'items';
     protected $fillable = [
-        'nome_item','quantidade'
+        'nome_item','quantidade','imagem','preco_pacote'
     ];
 
     public function pacote(){

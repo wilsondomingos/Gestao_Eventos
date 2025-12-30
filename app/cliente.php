@@ -14,7 +14,7 @@ class cliente extends Model
         'endereco_cliente_id',
 
         'nacionalidade_cliente',
-        'estado_civil_cliente',
+        
         'Profissao_cliente'
     ];
 }

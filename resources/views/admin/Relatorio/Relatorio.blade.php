@@ -1,158 +1,116 @@
-@component('componente_header')
+@component('componente_header') 
 @endcomponent
 
-
-
-
-<!-- Begin Page Content -->
-<div class="container-fluid">
+<div class="container mx-auto p-4 space-y-6" x-data="{ openAdd: false }">
 
     <!-- Page Heading -->
-    <div class="d-sm-flex align-items-center justify-content-between mb-4">
-        <h1 class="h3 mb-0 text-gray-800">Dashboard</h1>
-        <a href="#" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm"><i
-                class="fas fa-download fa-sm text-white-50"></i> Generate Report</a>
+    <div class="flex justify-between items-center">
+        <h1 class="text-2xl font-bold text-gray-800">Dashboard</h1>
+        <button @click="openAdd = true" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 flex items-center gap-2">
+            <i class="fas fa-download"></i> Generate Report
+        </button>
     </div>
 
-    <!-- Content Row -->
-    <div class="row">
+    <!-- Cards Row -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
 
-        <!-- Earnings (Monthly) Card Example -->
-        <div class="col-xl-3 col-md-6 mb-4">
-            <div class="card border-left-primary shadow h-100 py-2">
-                <div class="card-body">
-                    <div class="row no-gutters align-items-center">
-                        <div class="col mr-2">
-                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
-                                Total Valor Mensal</div>
-                            <div class="h5 mb-0 font-weight-bold text-gray-800">$40,000</div>
-                        </div>
-                        <div class="col-auto">
-                            <i class="fas fa-calendar fa-2x text-gray-300"></i>
-                        </div>
-                    </div>
-                </div>
+        <!-- Total Valor Mensal -->
+        <div class="bg-white shadow rounded-lg p-4 flex justify-between items-center border-l-4 border-blue-600">
+            <div>
+                <p class="text-xs font-semibold text-blue-600 uppercase">Total Valor Mensal</p>
+                <p class="text-xl font-bold text-gray-800">$40,000</p>
             </div>
+            <i class="fas fa-calendar fa-2x text-gray-300"></i>
         </div>
 
-        <!-- Earnings (Monthly) Card Example -->
-        <div class="col-xl-3 col-md-6 mb-4">
-            <div class="card border-left-success shadow h-100 py-2">
-                <div class="card-body">
-                    <div class="row no-gutters align-items-center">
-                        <div class="col mr-2">
-                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
-                                Total Valor Anual</div>
-                            <div class="h5 mb-0 font-weight-bold text-gray-800">$215,000</div>
-                        </div>
-                        <div class="col-auto">
-                            <i class="fas fa-dollar-sign fa-2x text-gray-300"></i>
-                        </div>
-                    </div>
-                </div>
+        <!-- Total Valor Anual -->
+        <div class="bg-white shadow rounded-lg p-4 flex justify-between items-center border-l-4 border-green-600">
+            <div>
+                <p class="text-xs font-semibold text-green-600 uppercase">Total Valor Anual</p>
+                <p class="text-xl font-bold text-gray-800">$215,000</p>
             </div>
+            <i class="fas fa-dollar-sign fa-2x text-gray-300"></i>
         </div>
 
-        <!-- Earnings (Monthly) Card Example -->
-        <div class="col-xl-3 col-md-6 mb-4">
-            <div class="card border-left-info shadow h-100 py-2">
-                <div class="card-body">
-                    <div class="row no-gutters align-items-center">
-                        <div class="col mr-2">
-                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Eventos
-                            </div>
-                            <div class="row no-gutters align-items-center">
-                                <div class="col-auto">
-                                    <div class="h5 mb-0 mr-3 font-weight-bold text-gray-800">50</div>
-                                </div>
-                                <div class="col">
-                                    <div class="progress progress-sm mr-2">
-                                        <div class="progress-bar bg-info" role="progressbar" style="width: 50%"
-                                            aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-auto">
-                            <i class="fa-sharp fa-solid fa-calendar-days "></i>
-                        </div>
-                    </div>
+        <!-- Eventos -->
+        <div class="bg-white shadow rounded-lg p-4 flex justify-between items-center border-l-4 border-teal-600">
+            <div>
+                <p class="text-xs font-semibold text-teal-600 uppercase">Eventos</p>
+                <p class="text-xl font-bold text-gray-800">50</p>
+                <div class="w-full bg-gray-200 h-2 rounded mt-1">
+                    <div class="bg-teal-600 h-2 rounded" style="width: 50%;"></div>
                 </div>
             </div>
+            <i class="fa-sharp fa-solid fa-calendar-days fa-2x text-gray-300"></i>
         </div>
 
-        <!-- Pending Requests Card Example -->
-        <div class="col-xl-3 col-md-6 mb-4">
-            <div class="card border-left-warning shadow h-100 py-2">
-                <div class="card-body">
-                    <div class="row no-gutters align-items-center">
-                        <div class="col mr-2">
-                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
-                                Cliente</div>
-                            <div class="h5 mb-0 font-weight-bold text-gray-800">18</div>
-                        </div>
-                        <div class="col-auto">
-                            <i class="fa-sharp fa-solid fa-users "></i>
-                        </div>
-                    </div>
+        <!-- Clientes -->
+        <div class="bg-white shadow rounded-lg p-4 flex justify-between items-center border-l-4 border-yellow-500">
+            <div>
+                <p class="text-xs font-semibold text-yellow-500 uppercase">Clientes</p>
+                <p class="text-xl font-bold text-gray-800">18</p>
+            </div>
+            <i class="fa-sharp fa-solid fa-users fa-2x text-gray-300"></i>
+        </div>
+
+    </div>
+
+    <!-- Formulário de Pesquisa -->
+    <div class="bg-white shadow rounded-lg p-6">
+        <form class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block mb-1 font-semibold text-gray-700">Eventos</label>
+                    <select class="w-full border rounded px-3 py-2">
+                        <option selected>Escolher...</option>
+                        <option>Evento 1</option>
+                        <option>Evento 2</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block mb-1 font-semibold text-gray-700">Clientes</label>
+                    <select class="w-full border rounded px-3 py-2">
+                        <option selected>Escolher...</option>
+                        <option>Cliente 1</option>
+                        <option>Cliente 2</option>
+                    </select>
                 </div>
             </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block mb-1 font-semibold text-gray-700">Pacotes</label>
+                    <select class="w-full border rounded px-3 py-2">
+                        <option selected>Escolher...</option>
+                        <option>Pacote 1</option>
+                        <option>Pacote 2</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block mb-1 font-semibold text-gray-700">Data</label>
+                    <input type="date" class="w-full border rounded px-3 py-2">
+                </div>
+            </div>
+            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Pesquisar</button>
+        </form>
+    </div>
+
+    <!-- Modal Adicionar -->
+    <div x-show="openAdd" class="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50" x-cloak>
+        <div class="bg-white w-full max-w-3xl rounded-lg shadow-lg p-6 relative overflow-y-auto max-h-[90vh]">
+            <h2 class="text-xl font-bold mb-4">Adicionar Novo</h2>
+            <button @click="openAdd = false" class="absolute top-3 right-3 text-gray-500 hover:text-gray-800">&times;</button>
+            <form class="space-y-4">
+                <input type="text" placeholder="Nome" class="w-full border rounded px-3 py-2">
+                <input type="email" placeholder="Email" class="w-full border rounded px-3 py-2">
+                <input type="password" placeholder="Senha" class="w-full border rounded px-3 py-2">
+                <div class="flex justify-end gap-2">
+                    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Salvar</button>
+                    <button @click="openAdd = false" type="button" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">Fechar</button>
+                </div>
+            </form>
         </div>
     </div>
 
 
 
-
-    <div class="col-xl-12 col-md-12 mb-4">
-        <div class="card  shadow h-100 py-2">
-            <div class="card-body">
-                <div class="row no-gutters align-items-center">
-                    <div class="col mr-2">
-
-                        <form>
-                            <div class="form-row">
-                                <div class="form-group col-md-6">
-                                    <label for="inputState">Eventos</label>
-                                    <select id="inputState" class="form-control">
-                                        <option selected>Choose...</option>
-                                        <option>...</option>
-                                    </select>
-                                </div>
-                                <div class="form-group col-md-6">
-                                    <label for="inputState">Clientes</label>
-                                    <select id="inputState" class="form-control">
-                                        <option selected>Choose...</option>
-                                        <option>...</option>
-                                    </select>
-                                </div>
-                              
-                            </div>
-                            <div class="form-row">
-                                <div class="form-group col-md-6">
-                                    <label for="inputState">Pacotes</label>
-                                    <select id="inputState" class="form-control">
-                                        <option selected>Choose...</option>
-                                        <option>...</option>
-                                    </select>
-                                </div>
-                                <div class="form-group col-md-6">
-                                    <label for="inputEmail4">Data</label>
-                                    <input type="date" class="form-control" id="inputEmail4">
-                                  </div>
-                            </div>
-                           
-                          
-                            <button type="submit" class="btn btn-primary">Pesquisar</button>
-                        </form>
-
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </div>
-</div>
-@component('componente_footer')
-@endcomponent
-
-
+<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>

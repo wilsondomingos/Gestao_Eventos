@@ -1,156 +1,101 @@
-
-
-
-
-
-
-<!--_______________________________________________________ Aqui ________________________________________-->
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 
 <head>
+    <meta charset="UTF-8">
+    <title>Thay Eventos | Aluguer de Brinquedos</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
-    <title>Thay Eventos</title>
+    <!-- Fonte -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;700;900&display=swap" rel="stylesheet">
 
-    <!-- Custom fonts for this template-->
-    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
-    <link
-        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
-        rel="stylesheet">
-
-    <!-- Custom styles for this template-->
-    <link href="css/sb-admin-2.css" rel="stylesheet">
-
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+        }
+    </style>
 </head>
 
-<body class="" >
+<body
+    class="min-h-screen bg-gradient-to-br from-pink-400 via-purple-400 to-indigo-500 flex items-center justify-center">
 
-    <div class="container">
-        <div class="text-center">
-            <h1 class="h4 text-white mb-2 mt-4 text-primary" style=" font-weight: bolder;">Thay <b style="color: black; font-weight: bolder;"> Eventos></b></h1>
-            <h1 class="h4 " style=" font-weight: bolder; color: #000; font-size: 10px; margin-left: 60px;">Aluguer de Brinquedos</h1>
+    <div class="w-full max-w-4xl bg-white rounded-2xl shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2">
+
+        <!-- Lado Esquerdo -->
+        <div
+            class="hidden md:flex flex-col justify-center p-10 bg-gradient-to-br from-indigo-500 to-purple-600 text-white">
+            <h1 class="text-4xl font-black mb-4">🎉 Brinque Mais!</h1>
+            <hr class="border-white/50 mb-4">
+            <p class="text-sm leading-relaxed">
+                Alugamos brinquedos para festas infantis, eventos recreativos,
+                aniversários, pintura facial, teatro de fantoches e muito mais.
+            </p>
         </div>
-        </div>
-        <!-- Outer Row -->
-        <div class="row justify-content-center ">
 
-            <div class="col-xl-10 col-lg-12 col-md-9">
+        <!-- Lado Direito -->
+        <div class="p-8 md:p-10">
+            <div class="text-center mb-6">
+                <h1 class="flex justify-center items-center">
+                    <img src="/img/logotipo.png" alt="Logotipo" class="w-48"> <!-- w-48 = 12rem = 192px, ajustável -->
+                </h1>
 
-                <div class="card o-hidden border-0 shadow-lg my-5">
-                    <div class="card-body p-0">
-                        <!-- Nested Row within Card Body -->
-                        <div class="row">
-                            <div class="col-lg-6 d-none d-lg-block  bg-gradient-primary">
-                                <p style="color: white; font-size: 30px; 
-                                margin-left: 14px; margin-top: 15px; font-weight: bolder;" >Brinque Mais!</p>
-                                <hr style="background-color: white; margin-left: 1vw;">
-                                <h6 style="color: white; margin: 10px; text-align: justify; font-size: 10px;">O presente instrumento tem como objeto a prestação de serviços de recreação infantil,
-                                     incluindo brincadeiras, teatro de fantoches, pintura facial e entre outras atividades</h6>
-                               
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="p-5">
-                                    <div class="text-center">
-                                        <h1 class="h4 text-gray-900 mb-4">Entrar Com Sua Conta</h1>
-                                    </div>
-
-
-
-
-
-
-
-                                <form method="POST" class="user" action="{{ route('login') }}">
-                                    @csrf
-                                    <div class="row">
-                                        <div class="col-lg-12">
-                                            <div class="form-group">
-                                                <label>Email</label>
-                                                <input id="email" type="email"
-                                                    class="form-control form-control-user @error('email') is-invalid @enderror"
-                                                    name="email" value="{{ old('email') }}" required
-                                                    autocomplete="email" autofocus>
-                                                @error('email')
-                                                <span class="invalid-feedback" role="alert">
-                                                    <strong>{{ $message }}</strong>
-                                                </span>
-                                                @enderror
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-12">
-                                            <div class="form-group">
-                                                <label>Senha</label>
-                                                <input id="password" type="password"
-                                                    class="form-control form-control-user @error('password') is-invalid @enderror"
-                                                    name="password" required autocomplete="current-password">
-
-                                                @error('password')
-                                                <span class="invalid-feedback" role="alert">
-                                                    <strong>{{ $message }}</strong>
-                                                </span>
-                                                @enderror
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-6">
-                                            <div class="custom-control custom-checkbox mb-3">
-                                                <input class="form-check-input" type="checkbox" name="remember"
-                                                    id="remember" {{ old('remember') ? 'checked' : '' }}>
-
-                                                <label class="custom-control-label" for="remember">
-                                                    Lembrar-me
-                                                </label>
-                                               
-                                            </div>
-                                        </div>
-                                     
-                                    </div>
-                                    <div class="d-flex justify-content-between align-items-center">
-                                       
-                                                <button type="submit"class="btn btn-primary btn-user btn-block"">
-                                                    Entrar
-                                                </button>
-
-                                               
-                                    </div>
-                                </form>
-
-
-
-
-
-
-
-                               
-                                  
-                                 
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
+                <p class="text-sm text-gray-500 mt-4">
+                    Sistema de Aluguer de Brinquedos
+                </p>
             </div>
 
+            <h2 class="text-center text-lg font-bold text-gray-700 mb-6">
+                Entrar na sua conta
+            </h2>
+
+            <form method="POST" action="{{ route('login') }}" class="space-y-5">
+                @csrf
+
+                <!-- Email -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-600 mb-1">
+                        Email
+                    </label>
+                    <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus
+                        placeholder="Email"
+                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    @error('email')
+                    <p class="text-sm text-red-500 mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- Senha -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-600 mb-1">
+                        Senha
+                    </label>
+                    <input id="password" type="password" name="password" required placeholder="*********"
+                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    @error('password')
+                    <p class="text-sm text-red-500 mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- Lembrar -->
+                <div class="flex items-center">
+                    <input id="remember" type="checkbox" name="remember" {{ old('remember') ? 'checked' : '' }}
+                        class="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500">
+                    <label for="remember" class="ml-2 text-sm text-gray-600">
+                        Lembrar-me
+                    </label>
+                </div>
+
+                <!-- Botão -->
+                <button type="submit"
+                    class="w-full py-3 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-700 transition duration-300">
+                    Entrar
+                </button>
+            </form>
         </div>
-
     </div>
-
-    <!-- Bootstrap core JavaScript-->
-    <script src="vendor/jquery/jquery.min.js"></script>
-    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-
-    <!-- Core plugin JavaScript-->
-    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
-
-    <!-- Custom scripts for all pages-->
-    <script src="js/sb-admin-2.min.js"></script>
 
 </body>
 

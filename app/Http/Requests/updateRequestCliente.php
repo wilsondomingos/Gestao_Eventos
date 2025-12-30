@@ -33,7 +33,7 @@ class updateRequestCliente extends FormRequest
             'rua'=>'',
             'provincia_id'=>'required',
             'nacionalidade'=>'',
-            'estado_civil'=>'',
+           
             'profissao'=>'',
         ];
     }

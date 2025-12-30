@@ -22,14 +22,14 @@ class ClienteController extends Controller
        
         ->join('endereco_clientes', 'endereco_clientes.id', '=', 'clientes.endereco_cliente_id')
         ->join('provincias', 'provincias.id', '=', 'endereco_clientes.provincia_id')
-        ->select('clientes.id',
+        ->select('clientes.id as cliente_id',
                  'clientes.nome_cliente',
                  'clientes.email_cliente',
                  'clientes.telefone_cliente',
                  'clientes.bi_cliente',
 
                  'clientes.nacionalidade_cliente',
-                 'clientes.estado_civil_cliente',
+                
                  'clientes.Profissao_cliente',
                
 
@@ -41,6 +41,7 @@ class ClienteController extends Controller
                 )
          ->orderBy('clientes.created_at','DESC')
         ->paginate(10);
+        
        
         return view('eventos.clientes',compact('Cliente','provincia'));
     }
@@ -73,7 +74,7 @@ class ClienteController extends Controller
             'bi_cliente' => $data['bi'] ,
 
             'nacionalidade_cliente' => $data['nacionalidade'] ,
-            'estado_civil_cliente' => $data['estado_civil'] ,
+          
             'Profissao_cliente' => $data['profissao'] ,
             'endereco_cliente_id' =>  $endereco_clientes->id ,
             
@@ -116,18 +117,20 @@ class ClienteController extends Controller
     {
         $data = $request->all();
         $clientes=cliente::find($id);
+
         $clientes->nome_cliente=$data['name'];
         $clientes->email_cliente=$data['email'];
         $clientes->telefone_cliente=$data['Telefone'];
         $clientes->Profissao_cliente=$data['profissao'];
 
         $clientes->nacionalidade_cliente=$data['nacionalidade'];
-        $clientes->estado_civil_cliente=$data['estado_civil'];
         $clientes->bi_cliente=$data['bi'];
         $clientes->update($data);
 
 
         $endereco_cliente=endereco_cliente::find($clientes->endereco_cliente_id);
+
+      
         $endereco_cliente->casa_cliente=$data['Casa'];
         $endereco_cliente->rua_cliente=$data['rua'];
         $endereco_cliente->bairro_cliente=$data['Bairro'];

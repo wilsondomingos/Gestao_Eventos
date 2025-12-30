@@ -19,7 +19,6 @@ class CreateClientesTable extends Migration
             $table->string('email_cliente')->unique()->nullable();
             $table->string('telefone_cliente')->nullable();
             $table->string('nacionalidade_cliente')->nullable();
-            $table->string('estado_civil_cliente')->nullable();
             $table->string('Profissao_cliente')->nullable();
             $table->string('bi_cliente',100)->nullable();
             $table->unsignedBigInteger('endereco_cliente_id'); 

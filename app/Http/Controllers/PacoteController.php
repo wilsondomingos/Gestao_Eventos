@@ -18,7 +18,7 @@ class PacoteController extends Controller
      */
     public function index()
     {
-        if(auth::user()->acesso_id ==1){
+        if(auth::user()->acesso_id ==1 || auth::user()->acesso_id ==2){
         $item = \App\item::all();
         $Pacote_item = \App\pacote_item::all();
         $Pacotes = \App\pacote::all();
@@ -36,7 +36,7 @@ class PacoteController extends Controller
     public function create(storeRequestPacote $request)
     {
 
-        if(auth::user()->acesso_id ==1){
+        if(auth::user()->acesso_id ==1 || auth::user()->acesso_id ==2){
         $data = $request->all();
 
         //dd($data);
@@ -86,7 +86,7 @@ class PacoteController extends Controller
      */
     public function edit(updateRequestPacote $request, $id)
     {
-        if(auth::user()->acesso_id ==1){
+        if(auth::user()->acesso_id ==1 || auth::user()->acesso_id ==2){
         $data = $request->all();
         $Pacote = \App\pacote::find($id);
        

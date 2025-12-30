@@ -31,59 +31,66 @@ class EventoController extends Controller
         //$evento = \App\evento::where('id', '>', 0)->orderBy('created_at','DESC')->paginate(10);
         $user =  \App\User::all();
         $endereco = \App\endereco::all();
+        $item = DB::table('items')
+            ->leftJoin('pacote_items', 'items.id', '=', 'pacote_items.item_id')
+            ->whereNull('pacote_items.pacote_id')
+            ->select('items.*')
+            ->get();
 
         $eventos = DB::table('eventos')
-        ->join('clientes', 'clientes.id', '=', 'eventos.cliente_id')
-        ->join('tipos', 'tipos.id', '=', 'eventos.tipo_id')
-        ->join('users', 'users.id', '=', 'eventos.user_id')
-        ->join('pacotes', 'pacotes.id', '=', 'eventos.pacote_id')
-        ->join('enderecos', 'enderecos.id', '=', 'eventos.endereco_id')
-        
-        ->select('eventos.id as id_evento',
-                 'eventos.data_aluguer',
-                 'eventos.hora_aluguer',
-                 'eventos.data_entrega',
-                 'eventos.hora_entrega',
-                 
-                 'eventos.descricao',
-                 'eventos.estado',
-                 'eventos.primeira_parcela',
-                 'eventos.segunda_parcela',
+    ->leftJoin('clientes', 'clientes.id', '=', 'eventos.cliente_id')
+    ->leftJoin('tipos', 'tipos.id', '=', 'eventos.tipo_id')
+    ->leftJoin('users', 'users.id', '=', 'eventos.user_id')
+    ->leftJoin('pacotes', 'pacotes.id', '=', 'eventos.pacote_id')
+    ->leftJoin('enderecos', 'enderecos.id', '=', 'eventos.endereco_id')
+    ->leftJoin('items', 'items.id', '=', 'eventos.item_id') // traz os itens
+    ->select(
+        'eventos.id as id_evento',
+        'eventos.data_aluguer',
+        'eventos.hora_aluguer',
+        'eventos.data_entrega',
+        'eventos.hora_entrega',
+        'eventos.descricao',
+        'eventos.estado',
+        'eventos.primeira_parcela',
+        'eventos.segunda_parcela',
+        'eventos.quantidade_de_crianca',
+        'eventos.nome_contemplado',
+        'eventos.tema_evento',
 
-                 'eventos.quantidade_de_crianca',
-                 'eventos.nome_contemplado',
-                 'eventos.tema_evento',
+        'tipos.id as id_tipo',
+        'tipos.tipo_evento',
 
+        'users.id as id_user',
+        'users.name',
 
-                 'tipos.id as id_tipo',
-                 'tipos.tipo_evento',
+        'pacotes.id as id_pacote',
+        'pacotes.nome_pacote',
+        'pacotes.preco_pacote',
 
-                 'users.id as id_user',
-                 'users.name',
+        'enderecos.id as id_endereco',
+        'enderecos.casa_evento',
+        'enderecos.bairro_evento',
+        'enderecos.cidade_evento',
 
-                 'pacotes.id as id_pacote',
-                 'pacotes.nome_pacote',
-                 'pacotes.preco_pacote',
-                 'enderecos.id as id_endereco',
-                 'enderecos.casa_evento',
-                 'enderecos.bairro_evento',
-                 'enderecos.cidade_evento',
+        'clientes.id as id_cliente',
+        'clientes.nome_cliente',
+        'clientes.email_cliente',
+        'clientes.telefone_cliente',
+        'clientes.bi_cliente',
 
-
-
-                 'clientes.id',
-                 'clientes.nome_cliente',
-                 'clientes.email_cliente',
-                 'clientes.telefone_cliente',
-                 'clientes.bi_cliente',
-                )
-       
-                ->orderBy('eventos.created_at','DESC')
-                ->paginate(10);
+        'items.id as id_item',
+        'items.nome_item',
+        'items.quantidade as quantidade_item',
+        'items.preco_pacote as preco_item',
+        'items.imagem as imagem_item'
+    )
+    ->orderBy('eventos.created_at', 'DESC')
+    ->paginate(10);
 
        // dd($eventos);
        
-        return view('eventos.eventos',compact('tipo','cliente','pacote','user','eventos'));
+        return view('eventos.eventos',compact('tipo','cliente','pacote','user','eventos','item'));
     }
 
     /**
@@ -91,51 +98,49 @@ class EventoController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create(Request $request)
-    {
-        $data = $request->all();
+   public function create(Request $request)
+{
+    $data = $request->all();
 
-         $endereco=[
-            'casa_evento' => $data['Casa'],
-            'bairro_evento' => $data['Bairro'],
-            'cidade_evento' => $data['Cidade'] 
-            
-        ];
-       
-        $endereco=endereco::create($endereco);
+    // Criar endereço
+    $endereco = endereco::create([
+        'casa_evento' => $data['Casa'],
+        'bairro_evento' => $data['Bairro'],
+        'cidade_evento' => $data['Cidade'],
+    ]);
 
-        $evento=[
-            'data_aluguer' => $data['data_marcacao'],
-            'hora_aluguer' => $data['hora_marcacao'],
-            'data_entrega' => $data['data_entrega'],
-            'hora_entrega' => $data['hora_entrega'] ,
-           
-            'descricao' => $data['descricao'] ,
-            'estado' => 1 ,
-            'primeira_parcela' => $data['primeira_parcela'] ,
-            'segunda_parcela' => 0,
-            'user_id' => auth::user()->id ,
-            'pacote_id' => $data['Pacote'] ,
-            'cliente_id' => $data['Cliente'] ,
-            'tipo_id' => $data['tipo_id'] ,
+    $eventoData = [
+    'data_aluguer' => $data['data_marcacao'],
+    'hora_aluguer' => $data['hora_marcacao'],
+    'data_entrega' => $data['data_entrega'],
+    'hora_entrega' => $data['hora_entrega'],
+    'descricao' => $data['descricao'],
+    'estado' => 1,
+    'primeira_parcela' => $data['primeira_parcela'],
+    'segunda_parcela' => $data['segunda_parcela'] ?? 0,
+    'user_id' => auth()->user()->id,
+    'cliente_id' => $data['Cliente'],
+    'tipo_id' => $data['tipo_id'],
+    'quantidade_de_crianca' => $data['qtdCrianca'],
+    'nome_contemplado' => $data['Contemplado'],
+    'tema_evento' => $data['tema_evento'],
+    'endereco_id' => $endereco->id,
+];
 
-            'quantidade_de_crianca' => $data['qtdCrianca'] ,
-            'nome_contemplado' => $data['Contemplado'] ,
-            'tema_evento' => $data['tema_evento'] ,
+// Se veio pacote
+if(!empty($data['Pacote'])) {
+    $eventoData['pacote_id'] = $data['Pacote']; // só um pacote
+}
 
-             'endereco_id' =>  $endereco->id ,
-            
-        ];
-       
+// Se veio brinquedos
+if(!empty($data['Brinquedos'])) {
+    $eventoData['item_id'] = implode(',', $data['Brinquedos']); // transforma array em string
+}
 
-        
-      
+$evento = evento::create($eventoData);
 
-
-        $evento=evento::create($evento);
-        flash('Evento Registado com sucesso')->success();
-        return redirect()->back();
-    }
+    return redirect()->back();
+}
 
     /**
      * Store a newly created resource in storage.
@@ -174,53 +179,65 @@ class EventoController extends Controller
      */
     public function comprovativo($id)
     {
-        $eventos = DB::table('eventos')
-        ->join('clientes', 'clientes.id', '=', 'eventos.cliente_id')
-        ->join('endereco_clientes', 'endereco_clientes.id', '=', 'clientes.endereco_cliente_id')
-        ->join('tipos', 'tipos.id', '=', 'eventos.tipo_id')
-        ->join('users', 'users.id', '=', 'eventos.user_id')
-        ->join('pacotes', 'pacotes.id', '=', 'eventos.pacote_id')
-        ->join('enderecos', 'enderecos.id', '=', 'eventos.endereco_id')
-        
-        ->select('eventos.id as id_evento',
-                 'eventos.data_aluguer',
-                 'eventos.hora_aluguer',
-                 'eventos.data_entrega',
-                 'eventos.descricao',
-                 'eventos.estado',
-                 'eventos.primeira_parcela',
-                 'eventos.segunda_parcela',
 
+       $ev = DB::table('eventos')
+    ->join('clientes', 'clientes.id', '=', 'eventos.cliente_id')
+    ->join('endereco_clientes', 'endereco_clientes.id', '=', 'clientes.endereco_cliente_id')
+    ->join('tipos', 'tipos.id', '=', 'eventos.tipo_id')
+    ->join('users', 'users.id', '=', 'eventos.user_id')
+    ->leftJoin('pacotes', 'pacotes.id', '=', 'eventos.pacote_id')
+    ->leftJoin('enderecos', 'enderecos.id', '=', 'eventos.endereco_id')
+    ->leftJoin('provincias', 'provincias.id', '=', 'endereco_clientes.provincia_id')
+     ->leftJoin('items', 'items.id', '=', 'eventos.item_id') // traz os itens
+    ->select(
+        'eventos.id as id_evento',
+        'eventos.data_aluguer',
+        'eventos.hora_aluguer',
+        'eventos.data_entrega',
+        'eventos.hora_entrega',
+        'eventos.descricao',
+        'eventos.estado',
+        'eventos.primeira_parcela',
+        'eventos.segunda_parcela',
+        'eventos.quantidade_de_crianca',
+        'eventos.nome_contemplado',
+        'eventos.tema_evento',
+        'tipos.id as id_tipo',
+        'tipos.tipo_evento',
+        'users.id as id_user',
+        'users.name',
+        'pacotes.id as id_pacote',
+        'pacotes.nome_pacote',
+        'pacotes.preco_pacote',
+        'enderecos.id as id_endereco',
+        'enderecos.casa_evento as casa_endereco',
+        'enderecos.bairro_evento as bairro_endereco',
+        'enderecos.cidade_evento as cidade_endereco',
+        'clientes.id as id_cliente',
+        'clientes.nome_cliente',
+        'clientes.email_cliente',
+        'clientes.telefone_cliente',
+        'clientes.bi_cliente',
+        'clientes.nacionalidade_cliente',
+      
+        'clientes.Profissao_cliente',
+        'endereco_clientes.id as id_endereco_cliente',
+        'endereco_clientes.casa_cliente as casa_cliente',
+        'endereco_clientes.rua_cliente',
+        'endereco_clientes.cidade_cliente as cidade_cliente',
+        'endereco_clientes.bairro_cliente as bairro_cliente',
+        'provincias.id as provincia_id',
+        'provincias.provincia',
+         'items.id as id_item',
+        'items.nome_item',
+        'items.quantidade as quantidade_item',
+        'items.preco_pacote as preco_item',
+        'items.imagem as imagem_item'
+    )
+    ->where('eventos.id', '=', $id)
+    ->first(); // aqui uso first porque é 1 evento
 
-                 'tipos.id as id_tipo',
-                 'tipos.tipo_evento',
-
-                 'users.id as id_user',
-                 'users.name',
-
-                 'pacotes.id as id_pacote',
-                 'pacotes.nome_pacote',
-                 'pacotes.preco_pacote',
-                 'enderecos.id as id_endereco',
-                 'enderecos.casa_evento',
-                 'enderecos.bairro_evento',
-                 'enderecos.cidade_evento',
-
-
-
-                 'clientes.id',
-                 'clientes.nome_cliente',
-                 'clientes.email_cliente',
-                 'clientes.telefone_cliente',
-                 'clientes.bi_cliente',
-
-                 'endereco_clientes.id as id_endereco_clientes',
-                 'endereco_clientes.casa_cliente',
-                 'endereco_clientes.cidade_cliente',
-                 'endereco_clientes.bairro_cliente',
-                )
-         ->where('eventos.id','=',$id)
-        ->get();
+        //dd( $eventos);
         $tipo = \App\tipo::all();
         $cliente = \App\cliente::all();
         $pacote = \App\pacote::all();
@@ -233,7 +250,7 @@ class EventoController extends Controller
         //dd($eventos,$item,$pacote_item);
 
 
-        $pdf=PDF::loadView('comprovativo',compact('eventos','tipo','cliente','pacote','item','user','endereco','pacote_item'));
+        $pdf=PDF::loadView('comprovativo',compact('ev','tipo','cliente','pacote','item','user','endereco','pacote_item'));
         $pdf->setPaper('a4','portrait');
         return $pdf->stream('comprovativo.pdf');
     }
@@ -249,71 +266,61 @@ class EventoController extends Controller
     {
 
         $eventos = DB::table('eventos')
-        ->join('clientes', 'clientes.id', '=', 'eventos.cliente_id')
-        ->join('endereco_clientes', 'endereco_clientes.id', '=', 'clientes.endereco_cliente_id')
-        ->join('tipos', 'tipos.id', '=', 'eventos.tipo_id')
-        ->join('users', 'users.id', '=', 'eventos.user_id')
-        ->join('pacotes', 'pacotes.id', '=', 'eventos.pacote_id')
-        ->join('enderecos', 'enderecos.id', '=', 'eventos.endereco_id')
-        ->join('provincias', 'provincias.id', '=', 'endereco_clientes.provincia_id')
-        
-        ->select('eventos.id as id_evento',
-                 'eventos.data_aluguer',
-                 'eventos.hora_aluguer',
-                 'eventos.data_entrega',
-                 'eventos.hora_entrega',
-                 'eventos.descricao',
-                 'eventos.estado',
-                 'eventos.primeira_parcela',
-                 'eventos.segunda_parcela',
-                 'eventos.quantidade_de_crianca',
-                 'eventos.nome_contemplado',
-                 'eventos.tema_evento',
-
-
-
-                 'tipos.id as id_tipo',
-                 'tipos.tipo_evento',
-
-                 'users.id as id_user',
-                 'users.name',
-
-                 'pacotes.id as id_pacote',
-                 'pacotes.nome_pacote',
-                 'pacotes.preco_pacote',
-                 'enderecos.id as id_endereco',
-                 'enderecos.casa_evento',
-                 'enderecos.bairro_evento',
-                 'enderecos.cidade_evento',
-
-
-
-                 'clientes.id',
-                 'clientes.nome_cliente',
-                 'clientes.email_cliente',
-                 'clientes.telefone_cliente',
-                 'clientes.bi_cliente',
-                 'clientes.nacionalidade_cliente',
-                 'clientes.estado_civil_cliente',
-                 'clientes.Profissao_cliente',
-
-                 'endereco_clientes.id as id_endereco_clientes',
-                 'endereco_clientes.casa_cliente',
-                 'endereco_clientes.rua_cliente',
-                 'endereco_clientes.cidade_cliente',
-                 'endereco_clientes.bairro_cliente',
-
-                 
-                 
-                
-               
-
-                 'provincias.id as provincia_id',
-                 'provincias.provincia',
-                )
-         ->where('eventos.id','=',$id)
-        ->get();
-
+    ->join('clientes', 'clientes.id', '=', 'eventos.cliente_id')
+    ->join('endereco_clientes', 'endereco_clientes.id', '=', 'clientes.endereco_cliente_id')
+    ->join('tipos', 'tipos.id', '=', 'eventos.tipo_id')
+    ->join('users', 'users.id', '=', 'eventos.user_id')
+    ->leftJoin('pacotes', 'pacotes.id', '=', 'eventos.pacote_id')
+    ->leftJoin('enderecos', 'enderecos.id', '=', 'eventos.endereco_id')
+    ->leftJoin('provincias', 'provincias.id', '=', 'endereco_clientes.provincia_id')
+     ->leftJoin('items', 'items.id', '=', 'eventos.item_id') // traz os itens
+    ->select(
+        'eventos.id as id_evento',
+        'eventos.data_aluguer',
+        'eventos.hora_aluguer',
+        'eventos.data_entrega',
+        'eventos.hora_entrega',
+        'eventos.descricao',
+        'eventos.estado',
+        'eventos.primeira_parcela',
+        'eventos.segunda_parcela',
+        'eventos.quantidade_de_crianca',
+        'eventos.nome_contemplado',
+        'eventos.tema_evento',
+        'tipos.id as id_tipo',
+        'tipos.tipo_evento',
+        'users.id as id_user',
+        'users.name',
+        'pacotes.id as id_pacote',
+        'pacotes.nome_pacote',
+        'pacotes.preco_pacote',
+        'enderecos.id as id_endereco',
+        'enderecos.casa_evento as casa_endereco',
+        'enderecos.bairro_evento as bairro_endereco',
+        'enderecos.cidade_evento as cidade_endereco',
+        'clientes.id as id_cliente',
+        'clientes.nome_cliente',
+        'clientes.email_cliente',
+        'clientes.telefone_cliente',
+        'clientes.bi_cliente',
+        'clientes.nacionalidade_cliente',
+      
+        'clientes.Profissao_cliente',
+        'endereco_clientes.id as id_endereco_cliente',
+        'endereco_clientes.casa_cliente as casa_cliente',
+        'endereco_clientes.rua_cliente',
+        'endereco_clientes.cidade_cliente as cidade_cliente',
+        'endereco_clientes.bairro_cliente as bairro_cliente',
+        'provincias.id as provincia_id',
+        'provincias.provincia',
+         'items.id as id_item',
+        'items.nome_item',
+        'items.quantidade as quantidade_item',
+        'items.preco_pacote as preco_item',
+        'items.imagem as imagem_item'
+    )
+    ->where('eventos.id', '=', $id)
+    ->first(); // aqui uso first porque é 1 evento
         //dd($eventos);
         $pdf=PDF::loadView('contrato',compact('eventos'));
         $pdf->setPaper('a4','portrait');

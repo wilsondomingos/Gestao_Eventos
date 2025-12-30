@@ -29,8 +29,7 @@ class CreateEventosTable extends Migration
             $table->float('segunda_parcela')->nullable();
             $table->unsignedBigInteger('user_id')->nullable(); 
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade')->onUpdate('cascade');
-            $table->unsignedBigInteger('pacote_id')->nullable(); 
-            $table->foreign('pacote_id')->references('id')->on('pacotes')->onDelete('cascade')->onUpdate('cascade');
+           
             $table->unsignedBigInteger('cliente_id')->nullable(); 
             $table->foreign('cliente_id')->references('id')->on('clientes')->onDelete('cascade')->onUpdate('cascade');
 
@@ -39,6 +38,10 @@ class CreateEventosTable extends Migration
 
             $table->unsignedBigInteger('endereco_id')->nullable(); 
             $table->foreign('endereco_id')->references('id')->on('enderecos')->onDelete('cascade')->onUpdate('cascade');
+
+
+            $table->unsignedBigInteger('pacote_id')->references('id')->on('pacotes')->nullable();
+             $table->unsignedBigInteger('item_id')->references('id')->on('items')->nullable();
             $table->timestamps();
         });
     }

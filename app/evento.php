@@ -13,6 +13,7 @@ class evento extends Model
         'pacote_id','cliente_id','tipo_id','endereco_id',
         'quantidade_de_crianca',
         'nome_contemplado',
-        'tema_evento'
+        'tema_evento',
+        'item_id'
     ];
 }

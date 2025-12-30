@@ -1,222 +1,110 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="pt">
 <head>
+    <meta charset="UTF-8">
+    <title>Thay Eventos | Aluguer de Brinquedos</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
-    <title>Thay Eventos</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
-    <!-- Custom fonts for this template-->
-    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
-    <link
-        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
-        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;700;900&display=swap" rel="stylesheet">
 
-    <!-- Custom styles for this template-->
-    <link href="css/sb-admin-2.min.css" rel="stylesheet">
-
+    <style>
+        body { font-family: 'Nunito', sans-serif; }
+    </style>
 </head>
 
-<body id="page-top">
+<body class="bg-gray-100">
 
-    <!-- Page Wrapper -->
-    <div id="wrapper" >
+<div class="flex min-h-screen">
 
-        <!-- Sidebar -->
-        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="w-64 bg-gradient-to-b from-indigo-600 to-purple-600 text-white hidden md:flex flex-col">
 
-            <!-- Sidebar - Brand -->
-            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{asset('/')}}">
-                <div class="sidebar-brand-icon rotate-n-15">
-                   
-                </div>
-                <div class="text-center">
-            <h1 class="h4 text-white mb-2 mt-4 " style=" font-weight: bolder; font-size: 15px;">Thay <b style="color: rgb(51, 50, 50); font-weight: bolder;"> Eventos></b></h1>
-            <h1 class="h4 " style=" font-weight: bolder; color: white; font-size: 7px; margin-left: 60px;">Aluguer de Brinquedos</h1>
-        </div>
+        <!-- Logo -->
+       
+<div class="p-6 text-center border-b border-white/20 bg-white">
+    <h1 class="flex justify-center items-center">
+        <img src="/img/logo-removebg-preview.png" alt="Logotipo" class="w-48">
+    </h1>
+</div>
+        <!-- Menu -->
+        <nav class="flex-1 px-4 py-6 space-y-2">
+
+            <a href="{{ asset('/') }}"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/20 transition">
+                <i class="fa-solid fa-gauge-high text-yellow-300"></i>
+                <span class="font-semibold">Painel</span>
             </a>
 
-            <!-- Divider -->
-            <hr class="sidebar-divider my-0">
+            
+                <div class="mt-6">
+                    @if(Auth::user()->acesso_id == 1)
+                    <p class="text-xs uppercase text-white/60 mb-2 px-4">Administração</p>
 
-            <!-- Nav Item - Dashboard -->
-            <li class="nav-item active">
-                <a class="nav-link" href="{{asset('/')}}">
-                    <i class="fas fa-fw fa-tachometer-alt"></i>
-                    <span>Painel</span></a>
-            </li>
-            @if(Auth::user()->acesso_id == 1)
-            <!-- Divider -->
-            <hr class="sidebar-divider">
-  <!-- Nav Item - Pages Collapse Menu -->
-         
-            <!-- Heading -->
-            <div class="sidebar-heading">
-                Administração
-            </div>
-
-          
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo"
-                    aria-expanded="true" aria-controls="collapseTwo">
-                    <i class="fas fa-fw fa-cog"></i>
-                    <span>Administração</span>
-                </a>
-                <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
-                       
-                        <a class="collapse-item" href="{{asset('utilizador')}}"><i class="fa-sharp fa-solid fa-user mr-3"></i>Utilizador</a>
-                     
-                    </div>
+                    <a href="{{ asset('utilizador') }}"
+                       class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/20 transition">
+                        <i class="fa-solid fa-user text-pink-300"></i>
+                        <span>Utilizadores</span>
+                    </a>
+                     @endif
+                    <a href="{{ route('Relatorio') }}"
+                       class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/20 transition">
+                        <i class="fa-solid fa-file-pdf text-red-300"></i>
+                        <span>Relatórios</span>
+                    </a>
                 </div>
-            </li>
-            @endif
-            @if(Auth::user()->acesso_id == 1)
-            <!-- Nav Item - Utilities Collapse Menu -->
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities"
-                    aria-expanded="true" aria-controls="collapseUtilities">
-                    <i class="fas fa-fw fa-wrench"></i>
-                    <span>Estatistica</span>
-                </a>
-                
-                <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities"
-                    data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
-                     
-                        <a class="collapse-item" href="{{route('Relatorio')}}"><i class="fa-sharp fa-solid fa-file-pdf mr-3"></i>Relatórios</a>
-                    </div>
-                </div>
-              
-            </li>
-        
-          
-
-
-            <!-- Divider -->
-            <hr class="sidebar-divider d-none d-md-block">
-            @endif
-            <!-- Sidebar Toggler (Sidebar) -->
-            <div class="text-center d-none d-md-inline">
-                <button class="rounded-circle border-0" id="sidebarToggle"></button>
-            </div>
-
         
 
-        </ul>
-        <!-- End of Sidebar -->
+        </nav>
+    </aside>
 
-        <!-- Content Wrapper -->
-        <div id="content-wrapper" class="d-flex flex-column"  >
+    <!-- ================= CONTEÚDO ================= -->
+    <div class="flex-1 flex flex-col">
 
-            <!-- Main Content -->
-            <div id="content">
+        <!-- ================= TOPBAR ================= -->
+        <header class="bg-white shadow flex items-center justify-between px-6 py-4">
 
-                <!-- Topbar -->
-                <nav class="navbar navbar-expand navbar-light bg-light topbar mb-4 static-top shadow" >
+            <h2 class="text-lg font-bold text-gray-700">
+                Painel de Gestão
+            </h2>
 
-                    <!-- Sidebar Toggle (Topbar) -->
-                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
-                        <i class="fa fa-bars"></i>
+            @guest
+                <a href="{{ route('login') }}"
+                   class="px-4 py-2 bg-indigo-600 text-white rounded-xl">
+                    Login
+                </a>
+            @else
+                <div class="relative group">
+                    <button class="flex items-center gap-2">
+                        <i class="fa-solid fa-circle-user text-2xl text-indigo-600"></i>
+                        <span class="font-semibold text-gray-700">
+                            {{ Auth::user()->name }}
+                        </span>
+                        <i class="fa-solid fa-chevron-down text-sm"></i>
                     </button>
 
-                    <!-- Topbar Search -->
-                    <form
-                        class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search">
-                        <div class="input-group">
-                            <input type="text" class="form-control bg-light border-0 small" placeholder="Search for..."
-                                aria-label="Search" aria-describedby="basic-addon2">
-                            <div class="input-group-append">
-                                <button class="btn btn-dark" type="button">
-                                    <i class="fas fa-search fa-sm"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </form>
+                    <div class="absolute right-0 mt-2 w-40 bg-white rounded-xl shadow hidden group-hover:block">
+                        <a href="{{ route('perfil') }}"
+                           class="block px-4 py-2 hover:bg-gray-100 rounded-t-xl">
+                            Perfil
+                        </a>
+                        <a href="{{ route('logout') }}"
+                           class="block px-4 py-2 hover:bg-gray-100 text-red-600 rounded-b-xl"
+                           onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                            Sair
+                        </a>
 
-                    <!-- Topbar Navbar -->
-                    <ul class="navbar-nav ml-auto">
+                        <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
+                            @csrf
+                        </form>
+                    </div>
+                </div>
+            @endguest
 
-                        <!-- Nav Item - Search Dropdown (Visible Only XS) -->
-                        <li class="nav-item dropdown no-arrow d-sm-none">
-                            <a class="nav-link dropdown-toggle" href="#" id="searchDropdown" role="button"
-                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <i class="fas fa-search fa-fw"></i>
-                            </a>
-                            <!-- Dropdown - Messages -->
-                            <div class="dropdown-menu dropdown-menu-right p-3 shadow animated--grow-in"
-                                aria-labelledby="searchDropdown">
-                                <form class="form-inline mr-auto w-100 navbar-search">
-                                    <div class="input-group">
-                                        <input type="text" class="form-control bg-light border-0 small"
-                                            placeholder="Search for..." aria-label="Search"
-                                            aria-describedby="basic-addon2">
-                                        <div class="input-group-append">
-                                            <button class="btn btn-primary" type="button">
-                                                <i class="fas fa-search fa-sm"></i>
-                                            </button>
-                                        </div>
-                                    </div>
-                                </form>
-                            </div>
-                        </li>
-
-                        <!-- Nav Item - Alerts -->
-                        <li class="nav-item dropdown no-arrow mx-1">
-                          
-                            <!-- Dropdown - Alerts -->
-                            <div class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in"
-                                aria-labelledby="alertsDropdown">
-                                <h6 class="dropdown-header">
-                                    Alerts Center
-                                </h6>
-                             
-                          
-                            </div>
-                        </li>
-
-                     
-
-                        <div class="topbar-divider d-none d-sm-block"></div>
-
-                        @guest
-                            <li class="nav-item">
-                                <a class="nav-link" href="{{ route('login') }}">{{ __('Login') }}</a>
-                            </li>
-                          
-                        @else
-                            <li class="nav-item dropdown">
-                                <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
-                                    {{ Auth::user()->name }} <span class="caret"></span>
-                                </a>
-
-                                <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
-                                <a class="dropdown-item" href="{{ route('perfil') }}">Perfil
-                                    </a>
-                                    <a class="dropdown-item" href="{{ route('logout') }}"
-                                       onclick="event.preventDefault();
-                                                     document.getElementById('logout-form').submit();">
-                                        Sair
-                                    </a>
-
-
-                                    
-
-                                    <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
-                                        @csrf
-                                    </form>
-                                </div>
-                            </li>
-                        @endguest
-
-                    </ul>
-
-                </nav>
-
-                
-                <!-- End of Topbar -->
+        </header>

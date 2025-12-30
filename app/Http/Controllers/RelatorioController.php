@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 class RelatorioController extends Controller
 {
     public function Relatorio(){
-        if(auth::user()->acesso_id ==1){
+        if(auth::user()->acesso_id ==1 || auth::user()->acesso_id ==2){
 
 
             $mes = date('m');
