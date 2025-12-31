@@ -35,7 +35,15 @@ class RelatorioController extends Controller
         // Passar para a view
 
 
-    $eventos = DB::table('eventos')->select('id', 'descricao')->get();
+   $eventos = DB::table('eventos')
+    ->join('tipos', 'eventos.tipo_id', '=', 'tipos.id')
+    ->select('tipos.tipo_evento', 'eventos.id', 'eventos.descricao')
+    ->whereNotNull('eventos.tipo_id') // garante que só pega eventos com tipo
+    ->get();
+
+
+  
+
     $clientes = DB::table('clientes')->select('id', 'nome_cliente')->get();
     $pacotes = DB::table('pacotes')->select('id', 'nome_pacote')->get();
 

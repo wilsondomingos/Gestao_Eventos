@@ -98,8 +98,36 @@ class EventoController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-   public function create(Request $request)
+ public function create(Request $request)
 {
+  $request->validate([
+    'Cliente' => 'required',
+    'tipo_id' => 'required',
+    'data_marcacao' => 'required|date',
+    'hora_marcacao' => 'required',
+    'data_entrega' => 'required|date',
+    'hora_entrega' => 'required',
+    'primeira_parcela' => 'required|numeric',
+    // Validação especial: pacote ou brinquedo
+    'Pacote' => 'nullable',
+    'Brinquedos' => 'nullable|array',
+], [
+    'Cliente.required' => 'O cliente é obrigatório.',
+    'tipo_id.required' => 'O tipo de evento é obrigatório.',
+    'data_marcacao.required' => 'A data da marcação é obrigatória.',
+    'hora_marcacao.required' => 'A hora da marcação é obrigatória.',
+    'data_entrega.required' => 'A data de entrega é obrigatória.',
+    'hora_entrega.required' => 'A hora de entrega é obrigatória.',
+    'primeira_parcela.required' => 'A primeira parcela é obrigatória.',
+]);
+
+// Validar "Pacote ou Brinquedo"
+if (empty($request->Pacote) && empty($request->Brinquedos)) {
+    return redirect()->back()
+        ->withInput()
+        ->withErrors(['Pacote' => 'Selecione um Pacote ou pelo menos um Brinquedo.']);
+}
+
     $data = $request->all();
 
     // Criar endereço
@@ -110,37 +138,38 @@ class EventoController extends Controller
     ]);
 
     $eventoData = [
-    'data_aluguer' => $data['data_marcacao'],
-    'hora_aluguer' => $data['hora_marcacao'],
-    'data_entrega' => $data['data_entrega'],
-    'hora_entrega' => $data['hora_entrega'],
-    'descricao' => $data['descricao'],
-    'estado' => 1,
-    'primeira_parcela' => $data['primeira_parcela'],
-    'segunda_parcela' => $data['segunda_parcela'] ?? 0,
-    'user_id' => auth()->user()->id,
-    'cliente_id' => $data['Cliente'],
-    'tipo_id' => $data['tipo_id'],
-    'quantidade_de_crianca' => $data['qtdCrianca'],
-    'nome_contemplado' => $data['Contemplado'],
-    'tema_evento' => $data['tema_evento'],
-    'endereco_id' => $endereco->id,
-];
+        'data_aluguer' => $data['data_marcacao'],
+        'hora_aluguer' => $data['hora_marcacao'],
+        'data_entrega' => $data['data_entrega'],
+        'hora_entrega' => $data['hora_entrega'],
+        'descricao' => $data['descricao'] ?? null,
+        'estado' => 1,
+        'primeira_parcela' => $data['primeira_parcela'],
+        'segunda_parcela' => $data['segunda_parcela'] ?? 0,
+        'user_id' => auth()->user()->id,
+        'cliente_id' => $data['Cliente'],
+        'tipo_id' => $data['tipo_id'],
+        'quantidade_de_crianca' => $data['qtdCrianca'],
+        'nome_contemplado' => $data['Contemplado'],
+        'tema_evento' => $data['tema_evento'],
+        'endereco_id' => $endereco->id,
+    ];
 
-// Se veio pacote
-if(!empty($data['Pacote'])) {
-    $eventoData['pacote_id'] = $data['Pacote']; // só um pacote
+    // Se veio pacote
+    if(!empty($data['Pacote'])) {
+        $eventoData['pacote_id'] = $data['Pacote'];
+    }
+
+    // Se veio brinquedos
+    if(!empty($data['Brinquedos'])) {
+        $eventoData['item_id'] = implode(',', $data['Brinquedos']);
+    }
+
+    $evento = evento::create($eventoData);
+
+    return redirect()->back()->with('success', 'Evento criado com sucesso!');
 }
 
-// Se veio brinquedos
-if(!empty($data['Brinquedos'])) {
-    $eventoData['item_id'] = implode(',', $data['Brinquedos']); // transforma array em string
-}
-
-$evento = evento::create($eventoData);
-
-    return redirect()->back();
-}
 
     /**
      * Store a newly created resource in storage.

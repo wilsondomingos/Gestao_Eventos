@@ -63,7 +63,7 @@
                     <option value="">Escolher...</option>
                     @foreach($eventos as $evento)
                         <option value="{{ $evento->id }}" {{ request('evento_id') == $evento->id ? 'selected' : '' }}>
-                            {{ $evento->descricao }}
+                            {{ $evento->tipo_evento }}
                         </option>
                     @endforeach
                 </select>

@@ -95,31 +95,36 @@
                     Login
                 </a>
             @else
-                <div class="relative group">
-                    <button class="flex items-center gap-2">
-                        <i class="fa-solid fa-circle-user text-2xl text-indigo-600"></i>
-                        <span class="font-semibold text-gray-700 hidden sm:block">
-                            {{ Auth::user()->name }}
-                        </span>
-                        <i class="fa-solid fa-chevron-down text-sm"></i>
-                    </button>
+               <div x-data="{ open: false }" class="relative">
+    <button @mouseenter="open = true" @mouseleave="open = false" class="flex items-center gap-2">
+        <i class="fa-solid fa-circle-user text-2xl text-indigo-600"></i>
+        <span class="font-semibold text-gray-700 hidden sm:block">{{ Auth::user()->name }}</span>
+        <i class="fa-solid fa-chevron-down text-sm"></i>
+    </button>
 
-                    <div class="absolute right-0 mt-2 w-40 bg-white rounded-xl shadow hidden group-hover:block">
-                        <a href="{{ route('perfil') }}"
-                           class="block px-4 py-2 hover:bg-gray-100 rounded-t-xl">
-                            Perfil
-                        </a>
-                        <a href="{{ route('logout') }}"
-                           class="block px-4 py-2 hover:bg-gray-100 text-red-600 rounded-b-xl"
-                           onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                            Sair
-                        </a>
+    <div x-show="open" @mouseenter="open = true" @mouseleave="open = false"
+         x-transition:enter="transition ease-out duration-200"
+         x-transition:enter-start="opacity-0 transform -translate-y-2"
+         x-transition:enter-end="opacity-100 transform translate-y-0"
+         x-transition:leave="transition ease-in duration-150"
+         x-transition:leave-start="opacity-100 transform translate-y-0"
+         x-transition:leave-end="opacity-0 transform -translate-y-2"
+         class="absolute right-0 mt-2 w-40 bg-white rounded-xl shadow">
+        <a href="{{ route('perfil') }}" class="block px-4 py-2 hover:bg-gray-100 rounded-t-xl">
+            Perfil
+        </a>
+        <a href="{{ route('logout') }}"
+           class="block px-4 py-2 hover:bg-gray-100 text-red-600 rounded-b-xl"
+           onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+           Sair
+        </a>
 
-                        <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
-                            @csrf
-                        </form>
-                    </div>
-                </div>
+        <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
+            @csrf
+        </form>
+    </div>
+</div>
+
             @endguest
         </header>
 
