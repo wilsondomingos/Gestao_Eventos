@@ -20,38 +20,42 @@
 </head>
 
 <body
-    class="min-h-screen bg-gradient-to-br from-pink-400 via-purple-400 to-indigo-500 flex items-center justify-center">
+    class="min-h-screen bg-gradient-to-br from-pink-400 via-purple-400 to-indigo-500 flex items-center justify-center px-4">
 
-    <div class="w-full max-w-4xl bg-white rounded-2xl shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2">
+    <!-- Card principal -->
+    <div
+        class="w-full max-w-4xl bg-white rounded-2xl shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2">
 
-        <!-- Lado Esquerdo -->
+        <!-- Lado Esquerdo (apenas tablet+PC) -->
         <div
             class="hidden md:flex flex-col justify-center p-10 bg-gradient-to-br from-indigo-500 to-purple-600 text-white">
             <h1 class="text-4xl font-black mb-4">🎉 Brinque Mais!</h1>
             <hr class="border-white/50 mb-4">
-            <p class="text-sm leading-relaxed">
+            <p class="text-base leading-relaxed">
                 Alugamos brinquedos para festas infantis, eventos recreativos,
                 aniversários, pintura facial, teatro de fantoches e muito mais.
             </p>
         </div>
 
         <!-- Lado Direito -->
-        <div class="p-8 md:p-10">
-            <div class="text-center mb-6">
-                <h1 class="flex justify-center items-center">
-                    <img src="/img/logotipo.png" alt="Logotipo" class="w-48"> <!-- w-48 = 12rem = 192px, ajustável -->
-                </h1>
+        <div class="p-6 sm:p-8 md:p-10">
 
-                <p class="text-sm text-gray-500 mt-4">
+            <!-- Logo -->
+            <div class="text-center mb-6">
+                <img
+                    src="/img/logo-removebg-preview.png"
+                    alt="Logotipo"
+                    class="mx-auto w-32 sm:w-40 md:w-48">
+                <p class="text-xs sm:text-sm text-gray-500 mt-3">
                     Sistema de Aluguer de Brinquedos
                 </p>
             </div>
 
-            <h2 class="text-center text-lg font-bold text-gray-700 mb-6">
+            <h2 class="text-center text-base sm:text-lg font-bold text-gray-700 mb-6">
                 Entrar na sua conta
             </h2>
 
-            <form method="POST" action="{{ route('login') }}" class="space-y-5">
+            <form method="POST" action="{{ route('login') }}" class="space-y-4">
                 @csrf
 
                 <!-- Email -->
@@ -59,11 +63,17 @@
                     <label class="block text-sm font-semibold text-gray-600 mb-1">
                         Email
                     </label>
-                    <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus
+                    <input
+                        id="email"
+                        type="email"
+                        name="email"
+                        value="{{ old('email') }}"
+                        required
+                        autofocus
                         placeholder="Email"
-                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm sm:text-base">
                     @error('email')
-                    <p class="text-sm text-red-500 mt-1">{{ $message }}</p>
+                    <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
                     @enderror
                 </div>
 
@@ -72,25 +82,35 @@
                     <label class="block text-sm font-semibold text-gray-600 mb-1">
                         Senha
                     </label>
-                    <input id="password" type="password" name="password" required placeholder="*********"
-                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <input
+                        id="password"
+                        type="password"
+                        name="password"
+                        required
+                        placeholder="********"
+                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm sm:text-base">
                     @error('password')
-                    <p class="text-sm text-red-500 mt-1">{{ $message }}</p>
+                    <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
                     @enderror
                 </div>
 
                 <!-- Lembrar -->
-                <div class="flex items-center">
-                    <input id="remember" type="checkbox" name="remember" {{ old('remember') ? 'checked' : '' }}
+                <div class="flex items-center text-sm">
+                    <input
+                        id="remember"
+                        type="checkbox"
+                        name="remember"
+                        {{ old('remember') ? 'checked' : '' }}
                         class="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500">
-                    <label for="remember" class="ml-2 text-sm text-gray-600">
+                    <label for="remember" class="ml-2 text-gray-600">
                         Lembrar-me
                     </label>
                 </div>
 
                 <!-- Botão -->
-                <button type="submit"
-                    class="w-full py-3 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-700 transition duration-300">
+                <button
+                    type="submit"
+                    class="w-full py-3 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-700 transition duration-300 text-sm sm:text-base">
                     Entrar
                 </button>
             </form>
@@ -98,5 +118,4 @@
     </div>
 
 </body>
-
 </html>

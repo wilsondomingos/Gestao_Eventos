@@ -1,7 +1,7 @@
 
  <!-- ================= FOOTER ================= -->
         <footer class="bg-white text-center py-4 text-sm text-gray-500 shadow-inner">
-            © {{ date('Y') }} Thay Eventos — Aluguer de Brinquedos
+            © {{ date('Y') }} Yozola Eventos — Aluguer de Brinquedos
         </footer>
 
     </div>
