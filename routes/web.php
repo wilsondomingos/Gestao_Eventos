@@ -58,3 +58,4 @@ Route::get('/perfil', 'UserController@perfil')->name('perfil')->middleware('auth
 Route::post('/editar_perfil', 'UserController@editar_perfil')->name('editar_perfil')->middleware('auth');
 
 
+Route::get('/relatorio/filtrar','RelatorioController@relatorioFiltrar')->name('relatorio.filtrar')->middleware('auth');
