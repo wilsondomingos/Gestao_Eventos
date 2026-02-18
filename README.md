@@ -1,165 +1,57 @@
-🎉 Sistema de Gestão de Eventos – Aluguer de Brinquedos
+# 🎉 Sistema de Gestão de Eventos – Aluguer de Brinquedos
 
-Sistema web desenvolvido em Laravel para gestão de actividades de aluguer de brinquedos para eventos.
+![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-005C84?style=for-the-badge&logo=mysql&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green.svg)
 
-Este sistema permite gerir brinquedos, pacotes, clientes e eventos, com emissão de facturas, comprovativos e contratos de aluguer.
+> **Descrição:** Sistema web completo para gestão de actividades de aluguer de brinquedos para eventos. Automatiza o processo desde o registo dos brinquedos até à geração de documentos formais (facturas e contratos).
 
-📌 Sobre o Projecto
+![Demo do Sistema](./public/assets/demo-dashboard.png) 
+*(Dica: Substitua este link por um print real do teu sistema)*
 
-O sistema foi desenvolvido para empresas que trabalham com:
+---
 
-🎪 Aluguer de brinquedos para festas
+## 📌 Sobre o Projecto
 
-🎂 Eventos infantis
+Desenvolvido para empresas de festas e eventos, este sistema resolve a dor de cabeça da gestão manual de estoque e documentação.
 
-🎉 Eventos privados
+**Público-alvo:**
+- 🎪 Empresas de aluguer de brinquedos
+- 🎂 Organizadores de eventos infantis
+- 🏢 Gestores de actividades empresariais
 
-🏢 Actividades empresariais
+**Objectivo:** Centralizar a operação, garantir controlo de estoque e profissionalizar a emissão de documentos.
 
-O objectivo é automatizar todo o processo de aluguer, desde o registo dos brinquedos até à geração de documentos formais.
+---
 
-🚀 Funcionalidades Principais
-🧸 Gestão de Brinquedos
+## 🚀 Funcionalidades Principais
 
-Criar brinquedos
+| Módulo | Funcionalidades |
+| :--- | :--- |
+| **🧸 Brinquedos** | CRUD completo, definição de preço individual, controlo de estado. |
+| **📦 Pacotes** | Agrupamento de brinquedos, preços promocionais de pacote. |
+| **👤 Clientes** | Base de dados de clientes, histórico de eventos e consumos. |
+| **📅 Eventos** | Agenda de alugueres, associação de cliente + pacote + data. |
+| **🧾 Financeiro** | Geração de Facturas, Comprovativos e Contratos em **PDF**. |
 
-Editar brinquedos
+---
 
-Listar brinquedos
+## 🏗️ Arquitectura do Sistema
 
-Remover brinquedos
+O sistema segue o padrão **MVC (Model-View-Controller)** do Laravel:
 
-Definir preço individual
+- **Models:** `Toy`, `Package`, `Client`, `Event`, `Invoice`, `Contract`
+- **Views:** Blade Templates com design responsivo (Bootstrap/Tailwind)
+- **PDF Engine:** DomPDF para geração dinâmica de documentos
+- **Database:** MySQL Relacional
 
-📦 Gestão de Pacotes
+### 📊 Fluxo de Funcionamento
 
-Criar pacotes de brinquedos
-
-Agrupar vários brinquedos num único pacote
-
-Definir preço do pacote
-
-Editar e remover pacotes
-
-👤 Gestão de Clientes
-
-Registo de clientes
-
-Edição de dados
-
-Histórico de eventos por cliente
-
-📅 Gestão de Eventos
-
-Criar evento de aluguer
-
-Associar cliente ao evento
-
-Associar pacote(s) ao evento
-
-Definir data do evento
-
-Controlar estado do evento
-
-🧾 Facturação e Documentos
-
-Geração automática de factura
-
-Emissão de comprovativo
-
-Geração de contrato de aluguer
-
-Impressão em PDF
-
-🏗️ Estrutura do Sistema
-
-O sistema segue a arquitectura padrão do Laravel (MVC):
-
-Models – Representação das entidades:
-
-Toy (Brinquedo)
-
-Package (Pacote)
-
-Client (Cliente)
-
-Event (Evento)
-
-Invoice (Factura)
-
-Contract (Contrato)
-
-Controllers – Lógica de negócio
-
-Migrations – Estrutura da base de dados
-
-Views (Blade) – Interface do utilizador
-
-🛠️ Tecnologias Utilizadas
-
-PHP 8+
-
-Laravel
-
-MySQL
-
-Blade
-
-Bootstrap / Tailwind (se aplicável)
-
-DomPDF (para geração de PDF)
-📊 Fluxo de Funcionamento
-
-Registar brinquedos
-
-Criar pacotes com os brinquedos
-
-Registar cliente
-
-Criar evento de aluguer
-
-Associar pacote ao evento
-
-Gerar factura e contrato
-
-Imprimir documentos
-
-🔐 Permissões (se aplicável)
-
-Administrador
-
-Operador
-
-Financeiro
-
-📌 Melhorias Futuras
-
-Sistema de pagamento online
-
-Integração com WhatsApp
-
-Notificações por email
-
-Dashboard com relatórios estatísticos
-
-Controlo de disponibilidade por data
-
-👨‍💻 Autor
-
-Desenvolvido por [Teu Nome]
-Empresa: Wilteus
-Contacto: info.geral@wilteus.ao
-
-Tel: 928883951
-
-Se quiseres, posso agora:
-
-🔥 Deixar o README mais técnico (com diagramas de base de dados)
-
-🎨 Deixar mais comercial (para mostrar a clientes)
-
-📄 Criar também modelo de CONTRATO em texto para o sistema
-
-🧱 Criar estrutura da base de dados optimizada
-
-📈 Criar versão em inglês para GitHub internacional
+```mermaid
+graph LR
+    A[Registar Brinquedos] --> B[Criar Pacotes]
+    B --> C[Registar Cliente]
+    C --> D[Agendar Evento]
+    D --> E[Gerar Factura & Contrato]
+    E --> F[Imprimir PDF]
